@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HYPE HUNT</title>
 <meta name="claude:search" content="HYPE HUNT is a gamified marketing app where you first choose to enter as a Participant or a Startup. Participants discover hunts, join teams, complete missions, earn rewards and build a portfolio; startups launch hunts, review work and see campaign statistics and customer insights. Soft pink mobile-app design with berry cards, rounded tiles and geometric illustrations, like a task-manager app.">
-<meta name="theme-color" content="#f9e4ea">
+<meta name="theme-color" content="#fff8ec">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE friendly, calm mobile app for young marketers and the startups they help
-   IDEA a pink task-manager app (the user's reference): onboarding arch, berry summary cards, date pills, timeline
-   PICTURE geometric circle-and-wave illustration in an arch on the welcome screen; berry contour cards on dashboards
-   COLOUR one fixed blush palette in both themes: blush ground, berry #c2416f, wine #7a2848, rose #f4a8bf
+/* VOICE fun, youthful marketing app for young creators and the startups they help, clean and easy to use
+   IDEA a sunny phone home screen: glossy honey app-icon tiles, liquid orange-to-pink glass cards, cream paper ground
+   PICTURE geometric circle-and-wave illustration in an arch on the welcome screen; glossy gradient cards on dashboards
+   COLOUR one fixed palette in both themes: cream #fff8ec ground, yellow #ffb51f, orange #fe470a, cream #ffe4b3, pink #ff789f, brown ink
    TYPE Outfit 700 for titles + Outfit text
    LAYOUT phone first: stacked cards with a bottom tab bar; laptop: same cards in two columns, nav on top */
-:root{color-scheme:light;--bg:#f9e4ea;--ink:#5e1d3a;--mut:#9a6177;--line:#f0cbd6;--card:#fff6f8;--chip:#fbe1e8;--hot:#c2416f;--blue:#8e2f55;--sun:#f4a8bf;--ok:#3f9b7a;--dk:#7a2848}
+:root{color-scheme:light;--bg:#fff8ec;--ink:#3d1f14;--mut:#86614f;--line:#ffe4b3;--card:#ffffff;--chip:#fff1d6;--hot:#fe470a;--blue:#ff789f;--sun:#ffb51f;--ok:#2fa36b;--dk:#3d1f14;--yel:#ffb51f;--org:#fe470a;--crm:#ffe4b3;--pnk:#ff789f;--grad:linear-gradient(135deg,#ffb51f 0%,#fe470a 55%,#ff789f 100%)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -94,7 +94,7 @@ textarea{min-height:96px;resize:vertical}
 .hero .btn.ghost{color:var(--dk)}
 .boss{background:var(--dk);color:#f5f2ee;border-radius:26px;padding:22px;box-shadow:0 30px 60px -30px #0008;transform:rotate(1.2deg)}
 .boss .bt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center}
-.boss .art{width:92px;height:92px;border-radius:18px;background:#d6457a33}
+.boss .art{width:92px;height:92px;border-radius:18px;background:#ff789f33}
 .boss .lane{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14px;margin-top:9px}
 .boss .bar{background:#ffffff1f}
 .boss .mut{color:#b9b1bd}
@@ -171,8 +171,8 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 svg text{font-family:Inter,system-ui,sans-serif}
 .empty{padding:28px;text-align:center;border:2px dashed var(--line);border-radius:18px;color:var(--mut)}
-#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:var(--dk);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;z-index:90;transition:transform .25s;max-width:min(92vw,480px);box-shadow:0 14px 30px -12px #0009}
-#toast.show{transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-10px);opacity:0;visibility:hidden;pointer-events:none;background:var(--dk);color:#fff;padding:12px 18px;border-radius:16px;font-weight:600;z-index:90;max-width:min(92vw,440px);text-align:center;box-shadow:0 14px 30px -12px #3d1f1499;transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .3s ease,transform .3s ease,visibility 0s}
 .dlg{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:80;padding:16px}
 .dlg>div{background:var(--bg);color:var(--ink);border-radius:22px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto}
 @media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}footer .fg{grid-template-columns:1fr 1fr}}
@@ -186,7 +186,7 @@ main>*{animation:pop .25s ease-out}
 body,.btn,input,select,textarea,.seg button,.av{font-family:Outfit,system-ui,sans-serif}
 h1,h2,h3,.disp,.big,.kpi .v,.logo,.logo-m,.lb .pos,.ring text{font-family:Outfit,system-ui,sans-serif;font-stretch:normal;font-weight:700;letter-spacing:-.01em}
 h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08}
-.card,.kpi,.step,.cat,.hc,.facts div{border:0;border-radius:24px;box-shadow:0 14px 32px -22px #a3345f80}
+.card,.kpi,.step,.cat,.hc,.facts div{border:0;border-radius:24px;box-shadow:0 14px 32px -22px #fe470a80}
 .card.plain{background:var(--card)}
 .kpi{background:var(--card)}
 .mst div{background:var(--chip)}
@@ -195,53 +195,90 @@ h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08}
 .top{background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom:0}
 .logo{font-weight:800;color:var(--dk)}
 #nav a.on{background:var(--hot);color:#fff}
-.seg{background:#fff6f8}
+.seg{background:#ffffff}
 .seg button.on{background:var(--hot);color:#fff}
 .chip{background:#fff;color:var(--ink)}
-.bar{background:#f3cfd9}
-input,select,textarea{background:#fff;border-color:#e9b8c7;border-radius:16px}
-.contour{position:relative;overflow:hidden;color:#fff;border-radius:32px;padding:clamp(20px,3vw,30px);background:repeating-radial-gradient(circle at 105% -10%,transparent 0 26px,#ffffff17 26px 28px),linear-gradient(160deg,#cf5a86,#9c3560);box-shadow:0 24px 44px -26px #8e2f55}
+.bar{background:#ffe4b3}
+input,select,textarea{background:#fff;border-color:#ffd28a;border-radius:16px}
+.contour{position:relative;overflow:hidden;color:#fff;border-radius:32px;padding:clamp(20px,3vw,30px);background:repeating-radial-gradient(circle at 105% -10%,transparent 0 26px,#ffffff17 26px 28px),linear-gradient(160deg,#ff789f,#fe470a);box-shadow:0 24px 44px -26px #fe470a}
 .contour h1,.contour h2{color:#fff}
-.contour .mut,.contour .note{color:#ffdbe6}
+.contour .mut,.contour .note{color:#fff1d6}
 .contour .inner{background:#ffffff26;border-radius:20px;padding:16px 18px;color:#fff;text-decoration:none;display:block}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tile{background:#ffffff26;border-radius:20px;padding:16px;text-align:center;color:#fff}
 .tile b{display:block;font-size:34px;line-height:1.1;font-weight:700}
-.tile span{font-size:14px;color:#ffdbe6}
+.tile span{font-size:14px;color:#fff1d6}
 .tiles .tile:nth-child(2),.tiles .tile:nth-child(3){background:#ffffff1a}
 .dstrip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .dstrip::-webkit-scrollbar{display:none}
-.dpill{flex:none;width:60px;height:88px;border-radius:32px;background:#fff6f8;display:grid;place-content:center;text-align:center;box-shadow:0 10px 22px -16px #a3345f;scroll-snap-align:start}
+.dpill{flex:none;width:60px;height:88px;border-radius:32px;background:#ffffff;display:grid;place-content:center;text-align:center;box-shadow:0 10px 22px -16px #fe470a;scroll-snap-align:start}
 .dpill b{font-size:22px;line-height:1.1}
 .dpill span{font-size:12px;color:var(--mut)}
 .dpill.on{background:var(--blue);color:#fff}
-.dpill.on span{color:#ffdbe6}
+.dpill.on span{color:#fff1d6}
 .dpill.has::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--hot);margin:4px auto 0}
 .dpill.on.has::after{background:#fff}
 .tl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px 12px;align-items:center}
 .tl .t{font-size:13px;color:var(--mut);white-space:nowrap}
-.tl .ev{background:linear-gradient(135deg,#e07a9b,#c2416f);color:#fff;border-radius:18px;padding:12px 16px;text-decoration:none;display:block}
-.tl .ev small{display:block;color:#ffe3ec}
+.tl .ev{background:linear-gradient(135deg,#ff789f,#fe470a);color:#fff;border-radius:18px;padding:12px 16px;text-decoration:none;display:block}
+.tl .ev small{display:block;color:#fff1d6}
 .tl .now{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
 .tl .now::after{content:"";flex:1;height:1.5px;background:var(--hot)}
 .wel{min-height:calc(100svh - 64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.arch{background:#fff6f8;border-radius:220px 220px 36px 36px;padding:36px 28px 30px;box-shadow:0 30px 60px -36px #a3345f;max-width:460px;width:100%;justify-self:center}
+.arch{background:#ffffff;border-radius:220px 220px 36px 36px;padding:36px 28px 30px;box-shadow:0 30px 60px -36px #fe470a;max-width:460px;width:100%;justify-self:center}
 .arch svg{width:100%;height:auto;display:block}
-.rc{display:flex;gap:16px;align-items:center;background:#fff6f8;border-radius:26px;padding:18px 20px;text-decoration:none;box-shadow:0 14px 32px -22px #a3345f80;border:2px solid transparent;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
+.rc{display:flex;gap:16px;align-items:center;background:#ffffff;border-radius:26px;padding:18px 20px;text-decoration:none;box-shadow:0 14px 32px -22px #fe470a80;border:2px solid transparent;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
 .rc:hover{border-color:var(--hot)}
 .rc .ri{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
-.rc .go{margin-left:auto;background:#fff;border-radius:999px;padding:10px 16px;font-weight:600;box-shadow:0 8px 18px -10px #a3345f;white-space:nowrap}
+.rc .go{margin-left:auto;background:#fff;border-radius:999px;padding:10px 16px;font-weight:600;box-shadow:0 8px 18px -10px #fe470a;white-space:nowrap}
 .tabbar{display:none}
 .me span{color:var(--dk)}
 @media(max-width:1180px){.hr .sw{display:none}}
+/* ---------- sunny palette: yellow, orange, cream, pink ---------- */
+body{background:radial-gradient(70vw 45vw at 0% 0%,#ffe4b3cc,transparent 60%),radial-gradient(55vw 40vw at 100% 8%,#ff789f26,transparent 60%),radial-gradient(60vw 50vw at 85% 100%,#ffb51f26,transparent 60%),var(--bg)}
+.contour{background:radial-gradient(120% 80% at 88% -12%,#ffffff59,transparent 45%),radial-gradient(90% 70% at -5% 112%,#ffb51fb3,transparent 60%),repeating-radial-gradient(circle at 105% -10%,transparent 0 26px,#ffffff1f 26px 28px),linear-gradient(150deg,#ff789f,#fe470a 72%);box-shadow:0 26px 50px -28px #fe470a,inset 0 1px 0 #ffffff99}
+.contour .inner{background:#ffffff33;border:1px solid #ffffff55}
+.tile{background:#ffffff33;border:1px solid #ffffff59}
+.tiles .tile:nth-child(2),.tiles .tile:nth-child(3){background:#ffb51f66}
+.btn{background:var(--dk);border-color:var(--dk)}
+.btn.hot{background:linear-gradient(135deg,#ff8a3d,#fe470a);border-color:transparent;box-shadow:0 10px 22px -12px #fe470a}
+.btn.blue{background:linear-gradient(135deg,#ff789f,#fe470a);border-color:transparent;color:#fff;box-shadow:0 10px 22px -12px #ff789f}
+.btn.ghost{background:#ffffffb3}
+.bar>i{background:var(--c,linear-gradient(90deg,#ffb51f,#fe470a,#ff789f))}
+#nav a.on,.seg button.on{background:linear-gradient(135deg,#ff8a3d,#fe470a);color:#fff}
+.dpill.on{background:linear-gradient(160deg,#ffb51f,#fe470a);color:#fff}
+.tl .ev{background:linear-gradient(135deg,#ff789f,#fe470a)}
+.tl .ev:nth-of-type(2n){background:linear-gradient(135deg,#ffb51f,#ff8a3d)}
+.tabbar{background:linear-gradient(135deg,#fe470a,#ff789f)}
+.tabbar a{color:#fff1d6}
+.unlock{background:linear-gradient(135deg,#ffe4b3,#ffb51f);border:0;color:var(--dk);box-shadow:0 16px 30px -20px #fe470a}
+.chip{background:#fff;box-shadow:0 2px 8px -4px #fe470a55}
+.kpis .kpi:nth-child(4n+2){background:#fff1d6}
+.kpis .kpi:nth-child(4n+3){background:#ffeef3}
+.kpis .kpi:nth-child(4n+4){background:#fff6df}
+.ci,.si,.ri,.logo-m,.mic{position:relative;overflow:hidden;box-shadow:inset 0 -3px 0 #00000014,inset 0 2px 0 #ffffff8c,0 8px 16px -10px #fe470a99}
+.ci::after,.si::after,.ri::after,.logo-m::after,.mic::after{content:"";position:absolute;left:3px;right:3px;top:2px;height:48%;border-radius:inherit;background:linear-gradient(#ffffff73,#ffffff00);pointer-events:none}
+.step .si,.cat .ci{border-radius:16px}
+.mc{position:relative;overflow:hidden}
+.mc::before{content:"";position:absolute;left:0;right:0;top:0;height:96px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,#fff),#fff0 90%);pointer-events:none}
+.mc>*{position:relative}
+.mhead{display:flex;align-items:center;gap:12px}
+.mic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;flex:none}
+.xpill{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#ffe4b3,#ffb51f);color:var(--dk);font-weight:700;border-radius:999px;padding:5px 11px;font-size:13px;white-space:nowrap}
+.mst div{background:#fff8ec}
+.hc{transition:transform .2s}
+.hc:hover,.mc:hover{transform:translateY(-3px)}
+.mc{transition:transform .2s}
+.rc:hover{border-color:#fe470a}
+.arch{background:linear-gradient(180deg,#fff,#fff8ec)}
+.funnel .fb{background:var(--c)}
 footer{background:transparent;color:var(--mut);padding-bottom:28px}
 footer a{color:var(--ink)}
-@media(max-width:760px){.tabbar{display:flex;position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:60;background:var(--blue);border-radius:26px;padding:8px;justify-content:space-around;box-shadow:0 18px 36px -16px #5e1d3a}
-.tabbar a{display:grid;justify-items:center;gap:2px;color:#ffd4e1;text-decoration:none;font-size:11px;font-weight:600;padding:6px 8px;border-radius:16px;min-width:56px}
+@media(max-width:760px){.tabbar{display:flex;position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:60;background:var(--blue);border-radius:26px;padding:8px;justify-content:space-around;box-shadow:0 18px 36px -16px #3d1f14}
+.tabbar a{display:grid;justify-items:center;gap:2px;color:#fff1d6;text-decoration:none;font-size:11px;font-weight:600;padding:6px 8px;border-radius:16px;min-width:56px}
 .tabbar a.on{background:#ffffff26;color:#fff}
 body.app{padding-bottom:96px}
 .tabbar:empty{display:none}
-body.app #toast{bottom:96px}
 .wel{grid-template-columns:minmax(0,1fr);min-height:0}.arch{max-width:320px;padding:26px 20px 22px}
 .rc .go{display:none}}
 </style>
@@ -249,7 +286,7 @@ body.app #toast{bottom:96px}
 <body>
 <header class="top" id="top">
   <div class="hd">
-    <a class="logo" href="#home" aria-label="HYPE HUNT home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#c2416f"/><circle cx="16" cy="16" r="9" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="16" cy="16" r="3" fill="#fff"/><path d="M16 3v6M16 23v6M3 16h6M23 16h6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span>HYPE HUNT</span></a>
+    <a class="logo" href="#home" aria-label="HYPE HUNT home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#fe470a"/><circle cx="16" cy="16" r="9" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="16" cy="16" r="3" fill="#fff"/><path d="M16 3v6M16 23v6M3 16h6M23 16h6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span>HYPE HUNT</span></a>
     <nav id="nav" aria-label="Main"></nav>
     <div class="hr" id="hr"></div>
     <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -308,7 +345,7 @@ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
 gift:'<rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9C10 5 6 5 7 8s5 1 5 1 4 2 5-1-3-3-5 1"/>'
 };
 const ico=(k,s=20,w=2)=>`<svg class="ico" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]||''}</svg>`;
-const PAL=['#d6457a','#7d4fa8','#e0a03c','#3f9b7a','#9a6fc4','#4f93b8','#e8706a','#b07250'];
+const PAL=['#ff789f','#fe470a','#ffb51f','#ff9a5c','#d9577f','#f2a007','#ff5a5f','#c76b2e'];
 const hashN=s=>[...String(s)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
 const av=(n,c)=>`<span class="av" style="background:${c||PAL[hashN(n)%PAL.length]}" title="${esc(n)}">${esc(String(n).slice(0,1).toUpperCase())}</span>`;
 const logo=(h,s=40)=>`<span class="logo-m" style="width:${s}px;height:${s}px;background:${h.col};font-size:${Math.round(s*.5)}px;border-radius:${Math.round(s*.3)}px">${esc(h.init)}</span>`;
@@ -318,59 +355,83 @@ const DIFF=['Easy','Medium','Hard'];
 
 /* product drawings */
 const art=(h,s=120)=>{const c=h.col;const g={
-glow:`<ellipse cx="60" cy="108" rx="26" ry="5" fill="#0002"/><rect x="47" y="44" width="26" height="62" rx="7" fill="${c}"/><rect x="51" y="50" width="6" height="48" rx="3" fill="#fff" opacity=".45"/><rect x="49" y="14" width="22" height="34" rx="5" fill="#5e1d3a"/><rect x="53" y="18" width="4" height="24" rx="2" fill="#fff" opacity=".25"/><circle cx="88" cy="34" r="5" fill="${c}" opacity=".6"/><circle cx="30" cy="54" r="3.5" fill="${c}" opacity=".5"/>`,
-brew:`<ellipse cx="60" cy="108" rx="28" ry="5" fill="#0002"/><path d="M44 40h32v58a8 8 0 0 1-8 8H52a8 8 0 0 1-8-8z" fill="${c}"/><rect x="52" y="18" width="16" height="24" rx="3" fill="#5e1d3a"/><rect x="47" y="58" width="26" height="26" rx="4" fill="#fff" opacity=".88"/><path d="M53 71h14M53 77h9" stroke="${c}" stroke-width="3" stroke-linecap="round"/><rect x="48" y="46" width="5" height="52" rx="2.5" fill="#fff" opacity=".3"/>`,
-pedal:`<ellipse cx="60" cy="110" rx="34" ry="5" fill="#0002"/><circle cx="60" cy="62" r="40" fill="none" stroke="#5e1d3a" stroke-width="9"/><circle cx="60" cy="62" r="40" fill="none" stroke="${c}" stroke-width="4"/>${[0,30,60,90,120,150].map(a=>`<path d="M60 62L${(60+36*Math.cos(a*Math.PI/180)).toFixed(1)} ${(62+36*Math.sin(a*Math.PI/180)).toFixed(1)}M60 62L${(60-36*Math.cos(a*Math.PI/180)).toFixed(1)} ${(62-36*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke="#5e1d3a" stroke-width="1.6" opacity=".55"/>`).join('')}<circle cx="60" cy="62" r="9" fill="${c}"/><circle cx="60" cy="62" r="3.5" fill="#5e1d3a"/>`,
-nook:`<ellipse cx="58" cy="108" rx="30" ry="5" fill="#0002"/><path d="M30 52h56l-6 46a8 8 0 0 1-8 7H44a8 8 0 0 1-8-7z" fill="${c}"/><path d="M84 60h6a10 10 0 0 1 0 20h-8" fill="none" stroke="${c}" stroke-width="7"/><rect x="28" y="46" width="60" height="9" rx="4" fill="#5e1d3a"/><path d="M48 38c-5-6 5-10 0-17M60 38c-5-6 5-10 0-17M72 38c-5-6 5-10 0-17" fill="none" stroke="#5e1d3a" stroke-width="3" stroke-linecap="round" opacity=".5"/><rect x="38" y="62" width="5" height="34" rx="2.5" fill="#fff" opacity=".3"/>`
-}[h.id]||`<ellipse cx="60" cy="108" rx="30" ry="5" fill="#0002"/><rect x="32" y="36" width="56" height="66" rx="10" fill="${c}"/><path d="M32 52h56" stroke="#5e1d3a" stroke-width="4"/><text x="60" y="88" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">${esc(h.init)}</text>`;
+glow:`<ellipse cx="60" cy="108" rx="26" ry="5" fill="#0002"/><rect x="47" y="44" width="26" height="62" rx="7" fill="${c}"/><rect x="51" y="50" width="6" height="48" rx="3" fill="#fff" opacity=".45"/><rect x="49" y="14" width="22" height="34" rx="5" fill="#3d1f14"/><rect x="53" y="18" width="4" height="24" rx="2" fill="#fff" opacity=".25"/><circle cx="88" cy="34" r="5" fill="${c}" opacity=".6"/><circle cx="30" cy="54" r="3.5" fill="${c}" opacity=".5"/>`,
+brew:`<ellipse cx="60" cy="108" rx="28" ry="5" fill="#0002"/><path d="M44 40h32v58a8 8 0 0 1-8 8H52a8 8 0 0 1-8-8z" fill="${c}"/><rect x="52" y="18" width="16" height="24" rx="3" fill="#3d1f14"/><rect x="47" y="58" width="26" height="26" rx="4" fill="#fff" opacity=".88"/><path d="M53 71h14M53 77h9" stroke="${c}" stroke-width="3" stroke-linecap="round"/><rect x="48" y="46" width="5" height="52" rx="2.5" fill="#fff" opacity=".3"/>`,
+pedal:`<ellipse cx="60" cy="110" rx="34" ry="5" fill="#0002"/><circle cx="60" cy="62" r="40" fill="none" stroke="#3d1f14" stroke-width="9"/><circle cx="60" cy="62" r="40" fill="none" stroke="${c}" stroke-width="4"/>${[0,30,60,90,120,150].map(a=>`<path d="M60 62L${(60+36*Math.cos(a*Math.PI/180)).toFixed(1)} ${(62+36*Math.sin(a*Math.PI/180)).toFixed(1)}M60 62L${(60-36*Math.cos(a*Math.PI/180)).toFixed(1)} ${(62-36*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke="#3d1f14" stroke-width="1.6" opacity=".55"/>`).join('')}<circle cx="60" cy="62" r="9" fill="${c}"/><circle cx="60" cy="62" r="3.5" fill="#3d1f14"/>`,
+nook:`<ellipse cx="58" cy="108" rx="30" ry="5" fill="#0002"/><path d="M30 52h56l-6 46a8 8 0 0 1-8 7H44a8 8 0 0 1-8-7z" fill="${c}"/><path d="M84 60h6a10 10 0 0 1 0 20h-8" fill="none" stroke="${c}" stroke-width="7"/><rect x="28" y="46" width="60" height="9" rx="4" fill="#3d1f14"/><path d="M48 38c-5-6 5-10 0-17M60 38c-5-6 5-10 0-17M72 38c-5-6 5-10 0-17" fill="none" stroke="#3d1f14" stroke-width="3" stroke-linecap="round" opacity=".5"/><rect x="38" y="62" width="5" height="34" rx="2.5" fill="#fff" opacity=".3"/>`,
+loop:`<ellipse cx="60" cy="110" rx="32" ry="5" fill="#0002"/><path d="M40 30l12-8h16l12 8 16 24-13 8-7-11v53H44V51l-7 11-13-8z" fill="${c}"/><path d="M52 22c0 12 16 12 16 0" fill="none" stroke="#3d1f14" stroke-width="3.5"/><rect x="49" y="72" width="22" height="14" rx="4" fill="#fff" opacity=".5"/><path d="M44 51v53" stroke="#fff" stroke-opacity=".3" stroke-width="5"/>`,
+sprout:`<ellipse cx="60" cy="108" rx="34" ry="5" fill="#0002"/><rect x="26" y="52" width="68" height="52" rx="8" fill="${c}"/><path d="M26 54l10-14h48l10 14z" fill="#3d1f14" opacity=".85"/><path d="M60 40c-12-2-17-14-13-24 11 3 15 13 13 24z" fill="#ff9a5c"/><path d="M60 40c9-4 18-2 22 6-9 4-17 2-22-6z" fill="#ff789f"/><rect x="40" y="66" width="40" height="20" rx="5" fill="#fff" opacity=".85"/><path d="M47 76h26" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`,
+wagly:`<ellipse cx="60" cy="108" rx="32" ry="5" fill="#0002"/><g transform="rotate(-28 60 62)"><rect x="34" y="54" width="52" height="16" rx="8" fill="${c}"/><circle cx="34" cy="54" r="11" fill="${c}"/><circle cx="34" cy="70" r="11" fill="${c}"/><circle cx="86" cy="54" r="11" fill="${c}"/><circle cx="86" cy="70" r="11" fill="${c}"/><rect x="38" y="57" width="44" height="4" rx="2" fill="#fff" opacity=".35"/></g><g fill="#3d1f14" opacity=".75"><circle cx="92" cy="96" r="5"/><circle cx="84" cy="88" r="2.6"/><circle cx="92" cy="85" r="2.6"/><circle cx="100" cy="88" r="2.6"/></g>`,
+moova:`<ellipse cx="60" cy="110" rx="26" ry="5" fill="#0002"/><rect x="38" y="14" width="44" height="92" rx="11" fill="#3d1f14"/><rect x="42" y="22" width="36" height="76" rx="7" fill="${c}"/><path d="M63 34l-11 23h9l-4 21 15-28h-9l4-16z" fill="#fff"/><rect x="52" y="88" width="16" height="4" rx="2" fill="#fff" opacity=".6"/>`
+}[h.id]||`<ellipse cx="60" cy="108" rx="30" ry="5" fill="#0002"/><rect x="32" y="36" width="56" height="66" rx="10" fill="${c}"/><path d="M32 52h56" stroke="#3d1f14" stroke-width="4"/><text x="60" y="88" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">${esc(h.init)}</text>`;
 return `<svg width="${s}" height="${s}" viewBox="0 0 120 120" aria-hidden="true">${g}</svg>`};
 
 /* ---------- invented demo data ---------- */
 const HUNTS=[
-{id:'glow',brand:'GLOW Cosmetics',init:'G',col:'#d6457a',tag:'Beauty',title:'First 100 customers',product:'Dewdrop vegan lip gloss',price:'€12',goal:100,got:63,due:24,started:-32,
+{id:'glow',brand:'GLOW Cosmetics',init:'G',col:'#ff789f',tag:'Beauty',title:'First 100 customers',product:'Dewdrop vegan lip gloss',price:'€12',goal:100,got:63,due:24,started:-32,
  pitch:'A two-founder beauty startup launching its first vegan, low-plastic lip gloss in four shades.',
  target:'Students and young professionals aged 18–28 who discover beauty products on Instagram and TikTok and care about clean ingredients.',
  rewards:['20% off your first order','Free full-size gloss for the top 3 creators','Growth Partner badge for the winning team'],
  reach:18400,clicks:2310,leads:412,refs:38,sat:4.6,
  cats:{acq:31,wom:14,content:9,offline:5,social:3,exp:1,design:0,research:0}},
-{id:'brew',brand:'BrewLab',init:'B',col:'#b07250',tag:'Food & drink',title:'100 subscribers',product:'Cold brew coffee subscription',price:'€19 / month',goal:100,got:41,due:38,started:-20,
+{id:'brew',brand:'BrewLab',init:'B',col:'#c76b2e',tag:'Food & drink',title:'100 subscribers',product:'Cold brew coffee subscription',price:'€19 / month',goal:100,got:41,due:38,started:-20,
  pitch:'Small-batch cold brew delivered every two weeks in returnable glass bottles.',
  target:'Busy students and remote workers who drink 2+ coffees a day and want something better than vending-machine coffee.',
  rewards:['First month for €5','Free tasting kit for active teams','Customer Hunter badge'],
  reach:9600,clicks:1240,leads:198,refs:21,sat:4.4,cats:{acq:18,wom:11,offline:7,content:3,social:2}},
-{id:'pedal',brand:'Pedal',init:'P',col:'#4c9a86',tag:'Mobility',title:'First 100 repair bookings',product:'Doorstep bike repair app',price:'from €15',goal:100,got:27,due:45,started:-14,
+{id:'pedal',brand:'Pedal',init:'P',col:'#f58a3c',tag:'Mobility',title:'First 100 repair bookings',product:'Doorstep bike repair app',price:'from €15',goal:100,got:27,due:45,started:-14,
  pitch:'Book a mechanic who fixes your bike outside your door, usually within 48 hours.',
  target:'City cyclists and student commuters without time or tools to fix their own bikes.',
  rewards:['Free first service check','€10 credit per verified booking you bring','First 10 Customers badge'],
  reach:7100,clicks:860,leads:131,refs:12,sat:4.7,cats:{acq:12,wom:8,research:3,offline:4}},
-{id:'nook',brand:'Nook Study Café',init:'N',col:'#d9993a',tag:'Hospitality',title:'100 first visits',product:'Quiet study café day pass',price:'€6 / day',goal:100,got:78,due:12,started:-36,
+{id:'nook',brand:'Nook Study Café',init:'N',col:'#ffb51f',tag:'Hospitality',title:'100 first visits',product:'Quiet study café day pass',price:'€6 / day',goal:100,got:78,due:12,started:-36,
  pitch:'A quiet café with power at every seat, booked by the day for focused study.',
  target:'University students in exam season who need quiet space, sockets and good coffee.',
  rewards:['Free day pass','Bottomless filter coffee for a week','Top Contributor badge'],
- reach:12800,clicks:1990,leads:356,refs:44,sat:4.8,cats:{acq:30,wom:22,offline:14,social:7,content:5}}
+ reach:12800,clicks:1990,leads:356,refs:44,sat:4.8,cats:{acq:30,wom:22,offline:14,social:7,content:5}},
+{id:'loop',brand:'LOOP Wear',init:'L',col:'#fe470a',tag:'Fashion',title:'First 100 hoodie orders',product:'Upcycled streetwear hoodies',price:'€45',goal:100,got:34,due:30,started:-18,
+ pitch:'Hoodies cut from deadstock fabric, each one numbered and one of a kind.',
+ target:'Style-conscious students aged 17–25 who shop second-hand and care about textile waste.',
+ rewards:['15% off your first hoodie','Free custom patch for every active team','UGC Creator badge'],
+ reach:11200,clicks:1420,leads:240,refs:19,sat:4.5,cats:{content:12,acq:10,social:6,wom:4,design:2}},
+{id:'sprout',brand:'Sprout Box',init:'S',col:'#f2a007',tag:'Food & drink',title:'100 first snack boxes',product:'Healthy snack box for students',price:'€14 / box',goal:100,got:52,due:20,started:-25,
+ pitch:'A monthly box of healthy snacks from small local makers, sized for a student budget.',
+ target:'Students who snack while studying and want something better than crisps and energy drinks.',
+ rewards:['First box for €7','Free box for the top team','Customer Hunter badge'],
+ reach:9800,clicks:1530,leads:288,refs:31,sat:4.6,cats:{acq:20,wom:15,offline:10,content:5,research:2}},
+{id:'wagly',brand:'Wagly Treats',init:'W',col:'#d9577f',tag:'Pets',title:'First 100 orders',product:'Natural dog treats',price:'€9 / bag',goal:100,got:19,due:40,started:-9,
+ pitch:'Single-ingredient dog treats, baked in small batches with no additives.',
+ target:'Young dog owners in the city who post their dogs online and read ingredient labels.',
+ rewards:['Free treat bag for your dog','20% off for a year for the winning team','First 10 Customers badge'],
+ reach:5400,clicks:690,leads:102,refs:9,sat:4.9,cats:{content:7,wom:5,acq:4,offline:3}},
+{id:'moova',brand:'Moova Fit',init:'M',col:'#ff5a5f',tag:'Fitness',title:'100 paying subscribers',product:'15-minute home workout app',price:'€4.99 / month',goal:100,got:46,due:28,started:-21,
+ pitch:'Short, no-equipment workouts that fit between lectures, with friends-based streaks.',
+ target:'Students who want to stay fit but have no time or money for a gym.',
+ rewards:['3 months free','Branded water bottle for active teams','Campaign Strategist badge'],
+ reach:14600,clicks:2480,leads:530,refs:36,sat:4.3,cats:{acq:16,exp:10,content:9,social:7,research:4}}
 ];
 const CATS=[
-{id:'content',name:'Content creation',col:'#d6457a',xp:180,ip:40,sub:'Video link (Reel, TikTok or YouTube)',items:['Create an Instagram Reel|2','Create a TikTok video|2','Film a product demonstration|2','Create UGC content|2','Record an honest product review|1','Create a promotional story|1','Create a product unboxing video|2'],
+{id:'content',name:'Content creation',col:'#ff789f',xp:180,ip:40,sub:'Video link (Reel, TikTok or YouTube)',items:['Create an Instagram Reel|2','Create a TikTok video|2','Film a product demonstration|2','Create UGC content|2','Record an honest product review|1','Create a promotional story|1','Create a product unboxing video|2'],
  ins:['Read the brand brief and try the product if you have it.','Plan a 15–45 second idea with a hook in the first 2 seconds.','Film and edit, tag the brand and add an #ad disclosure.','Submit the link. The business approves it before wider posting.']},
-{id:'design',name:'Creative design',col:'#7d4fa8',xp:150,ip:20,sub:'Canva link or image',items:['Create a Canva promotional poster|1','Design an Instagram carousel|2','Create a promotional advertisement|2','Design a product launch graphic|2','Create a full campaign visual set|3','Design a promotional story template|1'],
+{id:'design',name:'Creative design',col:'#fe470a',xp:150,ip:20,sub:'Canva link or image',items:['Create a Canva promotional poster|1','Design an Instagram carousel|2','Create a promotional advertisement|2','Design a product launch graphic|2','Create a full campaign visual set|3','Design a promotional story template|1'],
  ins:['Use the brand kit: logo, colours and product photos.','Design in Canva or any tool you like.','Keep claims accurate: no invented discounts or results.','Submit the design link or image.']},
-{id:'social',name:'Social media promotion',col:'#4f93b8',xp:40,ip:20,sub:'Post link and screenshot',items:['Share an approved Instagram post|1','Publish a promotional story|1','Share a TikTok video|1','Tag the business in relevant content|1','Promote the product in a fitting online community|2','Write a promotional caption|1'],
+{id:'social',name:'Social media promotion',col:'#f2a007',xp:40,ip:20,sub:'Post link and screenshot',items:['Share an approved Instagram post|1','Publish a promotional story|1','Share a TikTok video|1','Tag the business in relevant content|1','Promote the product in a fitting online community|2','Write a promotional caption|1'],
  ins:['Use only approved brand content or your own approved work.','Post with the brand tag and #ad.','Keep it live for at least 7 days.','Submit the post link and a screenshot.']},
-{id:'wom',name:'Word of mouth',col:'#3f9b7a',xp:60,ip:60,sub:'Referral code and a short note',items:['Recommend the product to people who need it|1','Invite friends to try the product|1','Share your personal referral code|1','Generate new customer referrals|2','Organise a small group product trial|3'],
+{id:'wom',name:'Word of mouth',col:'#ff9a5c',xp:60,ip:60,sub:'Referral code and a short note',items:['Recommend the product to people who need it|1','Invite friends to try the product|1','Share your personal referral code|1','Generate new customer referrals|2','Organise a small group product trial|3'],
  ins:['Think of people who would genuinely use the product.','Share your personal code with a short, honest message.','Never spam group chats or message strangers.','Results are tracked through your code automatically.']},
-{id:'acq',name:'Customer acquisition',col:'#e8706a',xp:100,ip:300,sub:'Verified purchase or booking through your code',items:['Bring in a new customer with your referral link|2','Generate a verified first purchase|2','Encourage a first booking or registration|2','Create a referral chain of 3 customers|3','Help reach the next 10 customers|3'],
+{id:'acq',name:'Customer acquisition',col:'#ff5a5f',xp:100,ip:300,sub:'Verified purchase or booking through your code',items:['Bring in a new customer with your referral link|2','Generate a verified first purchase|2','Encourage a first booking or registration|2','Create a referral chain of 3 customers|3','Help reach the next 10 customers|3'],
  ins:['Share your unique referral link or code.','A customer counts only after a verified first purchase or booking.','Clicks, likes and invitations never count as customers.','Conversions appear once the business verifies them.']},
-{id:'exp',name:'Marketing experiments',col:'#e0a03c',xp:150,ip:80,sub:'Short results report',items:['Test two promotional messages|2','Compare two advertising concepts|2','Suggest a new campaign idea|1','Test a different product positioning|3','Find a new audience for the product|3','Develop an alternative way to promote the brand|2'],
+{id:'exp',name:'Marketing experiments',col:'#ffb51f',xp:150,ip:80,sub:'Short results report',items:['Test two promotional messages|2','Compare two advertising concepts|2','Suggest a new campaign idea|1','Test a different product positioning|3','Find a new audience for the product|3','Develop an alternative way to promote the brand|2'],
  ins:['Write down your hypothesis before you start.','Run both versions with similar audiences.','Track reach, clicks and verified purchases for each.','Submit a short report: what won, and why you think so.']},
-{id:'research',name:'Customer research',col:'#9a6fc4',xp:80,ip:60,sub:'Survey or interview summary',items:['Collect feedback from 5 potential customers|1','Run a short customer survey|2','Identify customer preferences|2','Find relevant online communities|1','Map customer problems and needs|2','Report unexpected customer reactions|1'],
+{id:'research',name:'Customer research',col:'#d9577f',xp:80,ip:60,sub:'Survey or interview summary',items:['Collect feedback from 5 potential customers|1','Run a short customer survey|2','Identify customer preferences|2','Find relevant online communities|1','Map customer problems and needs|2','Report unexpected customer reactions|1'],
  ins:['Prepare 3–5 open questions.','Talk to real potential customers, not only friends.','Write down exact quotes, including surprising ones.','Submit a summary with your top 3 insights.']},
-{id:'offline',name:'Offline activities',col:'#8a6a7a',xp:120,ip:100,sub:'Photos and attendance count',items:['Organise a small product tasting or trial|2','Introduce the product at your university|2','Run a group product experience|3','Distribute promo materials where permitted|1','Help run a small brand activation|3'],
+{id:'offline',name:'Offline activities',col:'#c76b2e',xp:120,ip:100,sub:'Photos and attendance count',items:['Organise a small product tasting or trial|2','Introduce the product at your university|2','Run a group product experience|3','Distribute promo materials where permitted|1','Help run a small brand activation|3'],
  ins:['Agree the plan and place with the business first.','Only hand out materials where it is permitted.','Count attendees and collect feedback.','Submit photos and the attendance count.']}
 ];
 const catOf=id=>CATS.find(c=>c.id===id)||CATS[0];
 const MUL=[.6,1,1.5],TIME=['20–40 min','1–2 h','3–5 h'],MINS=[30,90,240];
 const MISSIONS=[];
-{let id=1;CATS.forEach((c,ci)=>c.items.forEach((s,i)=>{const [t,d]=s.split('|');const dd=+d;const h=HUNTS[(ci+i)%4];
+{let id=1;CATS.forEach((c,ci)=>c.items.forEach((s,i)=>{const [t,d]=s.split('|');const dd=+d;const h=i===0?HUNTS[0]:HUNTS[1+(ci+i)%(HUNTS.length-1)];
  MISSIONS.push({id:id++,cat:c.id,t,d:dd,hunt:h.id,xp:Math.round(c.xp*MUL[dd-1]/10)*10,ip:c.id==='acq'?300:Math.round(c.ip*MUL[dd-1]/10)*10,time:TIME[dd-1],mins:MINS[dd-1],due:Math.max(3,h.due-(i%5)*3),sub:c.sub,
  desc:`${t} for ${h.brand}'s ${h.product.toLowerCase()}.`,ins:c.ins})}))}
 MISSIONS.push({id:'price',cat:'exp',t:'Price-focused campaign',d:2,hunt:'glow',xp:200,ip:120,time:'1–2 h',mins:90,due:14,sub:'A/B results report',special:true,
@@ -379,22 +440,30 @@ MISSIONS.push({id:'price',cat:'exp',t:'Price-focused campaign',d:2,hunt:'glow',x
 const ipLabel=m=>m.cat==='acq'?'300 / customer':m.ip;
 
 const TEAMS=[
-{id:'t1',name:'Gloss Bosses',hunt:'glow',col:'#d6457a',m:['@me','Tomas','Ieva','Marius','Aistė'],cust:22,xp:3420,ip:7150,done:19},
-{id:'t2',name:'Lip Service',hunt:'glow',col:'#7d4fa8',m:['Karolis','Emilija','Jonas','Sofia','Lukas'],cust:18,xp:3880,ip:5900,done:21},
-{id:'t3',name:'Shine Squad',hunt:'glow',col:'#e0a03c',m:['Greta','Paulius','Mia','Dovydas'],cust:14,xp:2650,ip:4500,done:14},
-{id:'t4',name:'Pout Patrol',hunt:'glow',col:'#3f9b7a',m:['Nojus','Ugnė','Ben','Lea','Matas'],cust:9,xp:2210,ip:2950,done:11},
-{id:'t5',name:'Cold Callers',hunt:'brew',col:'#b07250',m:['Rokas','Gabija','Anna','Leo','Kamilė'],cust:24,xp:2980,ip:7600,done:17},
-{id:'t6',name:'Bean Team',hunt:'brew',col:'#9a6fc4',m:['Erik','Austėja','Simas','Nora','Dominykas'],cust:17,xp:2400,ip:5300,done:13},
-{id:'t7',name:'Chain Reaction',hunt:'pedal',col:'#4c9a86',m:['Viltė','Oskar','Deimantė','Adam','Rugilė'],cust:15,xp:1900,ip:4800,done:10},
-{id:'t8',name:'Spoke Folk',hunt:'pedal',col:'#4f93b8',m:['Elena','Justas','Liam'],cust:12,xp:1350,ip:3700,done:8},
-{id:'t9',name:'Quiet Riot',hunt:'nook',col:'#d9993a',m:['Urtė','Mantas','Zoe','Arnas','Ema'],cust:40,xp:3600,ip:12400,done:24},
-{id:'t10',name:'Late Shift',hunt:'nook',col:'#e8706a',m:['Ignas','Laura','Kajus','Milda'],cust:38,xp:3350,ip:11800,done:22}
+{id:'t1',name:'Gloss Bosses',hunt:'glow',col:'#ff789f',m:['@me','Tomas','Ieva','Marius','Aistė'],cust:22,xp:3420,ip:7150,done:19},
+{id:'t2',name:'Lip Service',hunt:'glow',col:'#fe470a',m:['Karolis','Emilija','Jonas','Sofia','Lukas'],cust:18,xp:3880,ip:5900,done:21},
+{id:'t3',name:'Shine Squad',hunt:'glow',col:'#ffb51f',m:['Greta','Paulius','Mia','Dovydas'],cust:14,xp:2650,ip:4500,done:14},
+{id:'t4',name:'Pout Patrol',hunt:'glow',col:'#ff9a5c',m:['Nojus','Ugnė','Ben','Lea','Matas'],cust:9,xp:2210,ip:2950,done:11},
+{id:'t5',name:'Cold Callers',hunt:'brew',col:'#c76b2e',m:['Rokas','Gabija','Anna','Leo','Kamilė'],cust:24,xp:2980,ip:7600,done:17},
+{id:'t6',name:'Bean Team',hunt:'brew',col:'#d9577f',m:['Erik','Austėja','Simas','Nora','Dominykas'],cust:17,xp:2400,ip:5300,done:13},
+{id:'t7',name:'Chain Reaction',hunt:'pedal',col:'#f58a3c',m:['Viltė','Oskar','Deimantė','Adam','Rugilė'],cust:15,xp:1900,ip:4800,done:10},
+{id:'t8',name:'Spoke Folk',hunt:'pedal',col:'#f2a007',m:['Elena','Justas','Liam'],cust:12,xp:1350,ip:3700,done:8},
+{id:'t9',name:'Quiet Riot',hunt:'nook',col:'#ffb51f',m:['Urtė','Mantas','Zoe','Arnas','Ema'],cust:40,xp:3600,ip:12400,done:24},
+{id:'t10',name:'Late Shift',hunt:'nook',col:'#ff5a5f',m:['Ignas','Laura','Kajus','Milda'],cust:38,xp:3350,ip:11800,done:22},
+{id:'t11',name:'Thread Heads',hunt:'loop',col:'#fe470a',m:['Saulė','Max','Paulina','Edvinas','Iris'],cust:18,xp:2560,ip:5700,done:15},
+{id:'t12',name:'Second Skin',hunt:'loop',col:'#ff789f',m:['Jokūbas','Amelia','Rūta K.','Tadas'],cust:16,xp:2290,ip:5100,done:13},
+{id:'t13',name:'Snack Attack',hunt:'sprout',col:'#f2a007',m:['Gintarė','Noah','Eglė','Karina','Vytautas'],cust:29,xp:2870,ip:9000,done:18},
+{id:'t14',name:'Crunch Crew',hunt:'sprout',col:'#ff9a5c',m:['Domas','Lina','Ella','Benas','Ieva K.'],cust:23,xp:2480,ip:7200,done:16},
+{id:'t15',name:'Good Boys',hunt:'wagly',col:'#d9577f',m:['Kristupas','Mila','Augustė','Oliver'],cust:11,xp:1520,ip:3500,done:9},
+{id:'t16',name:'Fetch Squad',hunt:'wagly',col:'#ffb51f',m:['Neringa','Felix','Smiltė'],cust:8,xp:1180,ip:2600,done:7},
+{id:'t17',name:'Rep Rally',hunt:'moova',col:'#ff5a5f',m:['Matas K.','Hanna','Lukas P.','Ugnė K.','Aron'],cust:25,xp:3010,ip:7900,done:19},
+{id:'t18',name:'Sweat Set',hunt:'moova',col:'#c76b2e',m:['Rasa','Theo','Gabrielė','Julius'],cust:21,xp:2640,ip:6600,done:16}
 ];
 const BADGES=[
-['Creative Designer','design','#7d4fa8','3 approved design missions'],['UGC Creator','content','#d6457a','3 approved video missions'],
-['Customer Hunter','acq','#e8706a','5 verified customers'],['Growth Partner','wom','#3f9b7a','Win a hunt with your team'],
-['Campaign Strategist','exp','#e0a03c','2 approved experiments'],['Pitch Champion','offline','#8a6a7a','Run an offline activation'],
-['First 10 Customers','acq','#d9993a','Help a startup reach its first 10'],['Top Contributor','star','#9a6fc4','Top player of a hunt']];
+['Creative Designer','design','#fe470a','3 approved design missions'],['UGC Creator','content','#ff789f','3 approved video missions'],
+['Customer Hunter','acq','#ff5a5f','5 verified customers'],['Growth Partner','wom','#ff9a5c','Win a hunt with your team'],
+['Campaign Strategist','exp','#ffb51f','2 approved experiments'],['Pitch Champion','offline','#c76b2e','Run an offline activation'],
+['First 10 Customers','acq','#ffb51f','Help a startup reach its first 10'],['Top Contributor','star','#d9577f','Top player of a hunt']];
 const badge=(b,lock)=>`<div class="badge ${lock?'lock':''}"><svg viewBox="0 0 76 84" aria-hidden="true"><path d="M38 2l34 19v42L38 82 4 63V21z" fill="${lock?'#9993':b[2]}"/><path d="M38 10l27 15v34L38 74 11 59V25z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><g transform="translate(24 28)" color="#fff">${ico(lock?'lock':b[1],28,2.2)}</g></svg><span>${esc(b[0])}</span>${lock?`<span class="note">${esc(b[3])}</span>`:''}</div>`;
 
 const allH=()=>HUNTS.concat(S.ch);
@@ -426,8 +495,8 @@ return `<a class="hc" href="#hunt-${h.id}"><div class="hct" style="background:co
 <div class="row small mut" style="gap:14px"><span class="row" style="gap:5px">${ico('flag',16)} ${mc} missions</span><span class="row" style="gap:5px">${ico('team',16)} ${tc} teams</span></div></div></a>`};
 
 const mcard=m=>{const c=catOf(m.cat),h=getH(m.hunt)||HUNTS[0];
-return `<article class="card mc">${m.special?`<span class="chip" style="background:var(--sun);color:var(--dk)">${ico('star',15)} New opportunity unlocked</span>`:''}
-<div class="row sp" style="gap:8px"><span class="chip" style="--c:${c.col}">${ico(c.id,16)} ${c.name}</span><span class="small" title="Difficulty">${dots(m.d)} ${DIFF[m.d-1]}</span></div>
+return `<article class="card mc" style="--c:${c.col}">${m.special?`<span class="chip" style="background:var(--sun);color:var(--dk);align-self:flex-start">${ico('star',15)} New opportunity unlocked</span>`:''}
+<div class="mhead"><span class="mic" style="background:${c.col}">${ico(c.id,22)}</span><div style="flex:1"><b class="small">${c.name}</b><div class="small mut">${dots(m.d)} ${DIFF[m.d-1]}</div></div><span class="xpill">${ico('bolt',14)} ${m.xp} XP</span></div>
 <h3>${esc(m.t)}</h3>
 <div class="mbrand">${logo(h,22)} ${esc(h.brand)}</div>
 <p class="mut">${esc(m.desc)}</p>
@@ -440,29 +509,29 @@ const sec=(title,body,cls='')=>`<section class="band ${cls}"><div class="wrap">$
 
 /* ---------- public pages ---------- */
 /* ---------- welcome: choose participant or startup ---------- */
-const geo=()=>{const C=['#f4a8bf','#e48aa5','#c2416f','#8e2f55','#fbd3de','#d6457a'];let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;let g='';
+const geo=()=>{const C=['#ffb51f','#ff789f','#fe470a','#ffe4b3','#ff9a5c','#ffd28a'];let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;let g='';
 for(let r=0;r<4;r++)for(let c=0;c<4;c++){const x=c*60,y=r*60,col=C[Math.floor(rnd()*C.length)],k=Math.floor(rnd()*5),rot=[0,90,180,270][Math.floor(rnd()*4)];
- const sh=k===0?`<circle cx="30" cy="30" r="27" fill="${col}"/>`:k===1?`<path d="M3 30a27 27 0 0 1 54 0z" fill="${col}"/>`:k===2?`<path d="M3 57V30A27 27 0 0 1 30 3h27v54z" fill="${col}"/>`:k===3?`<path d="M30 3a27 27 0 0 1 0 54z" fill="${col}"/><circle cx="18" cy="30" r="6" fill="${C[3]}"/>`:`<rect x="6" y="6" width="48" height="48" rx="24" fill="${col}" opacity=".55"/>`;
+ const sh=k===0?`<circle cx="30" cy="30" r="27" fill="${col}"/>`:k===1?`<path d="M3 30a27 27 0 0 1 54 0z" fill="${col}"/>`:k===2?`<path d="M3 57V30A27 27 0 0 1 30 3h27v54z" fill="${col}"/>`:k===3?`<path d="M30 3a27 27 0 0 1 0 54z" fill="${col}"/><circle cx="18" cy="30" r="6" fill="#3d1f14"/>`:`<rect x="6" y="6" width="48" height="48" rx="24" fill="${col}" opacity=".55"/>`;
  g+=`<g transform="translate(${x} ${y}) rotate(${rot} 30 30)">${sh}</g>`}
-const waves=[0,1,2,3,4,5].map(i=>`<path d="M${70+i*9} 0C${70+i*9} 70 ${150+i*9} 70 ${150+i*9} 125S${80+i*9} 190 ${80+i*9} 240" fill="none" stroke="#7a2848" stroke-width="2.2"/>`).join('');
-const dot=[[40,20],[52,20],[100,160],[188,96],[128,214]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#7a2848"/>`).join('');
+const waves=[0,1,2,3,4,5].map(i=>`<path d="M${70+i*9} 0C${70+i*9} 70 ${150+i*9} 70 ${150+i*9} 125S${80+i*9} 190 ${80+i*9} 240" fill="none" stroke="#3d1f14" stroke-width="2.2"/>`).join('');
+const dot=[[40,20],[52,20],[100,160],[188,96],[128,214]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#3d1f14"/>`).join('');
 return `<svg viewBox="0 0 240 240" role="img" aria-label="Geometric pattern of pink circles and flowing lines"><defs><clipPath id="arc"><path d="M0 120A120 120 0 0 1 240 120V240H0z"/></clipPath></defs><g clip-path="url(#arc)">${g}${waves}${dot}</g></svg>`};
 function vWelcome(){return `<section class="band"><div class="wrap wel">
 <div class="arch">${geo()}</div>
 <div><h1 style="font-size:clamp(36px,5.4vw,60px)">Turn marketing into a game.</h1><p style="font-size:19px;color:var(--mut);max-width:30em">Discover brands. Complete missions. Earn rewards. Help startups grow. How do you want to use HYPE HUNT?</p>
 <div style="display:grid;gap:14px;margin-top:22px">
-<button class="rc" onclick="A.pick('p')"><span class="ri" style="background:linear-gradient(135deg,#e07a9b,#c2416f)">${ico('flag',26)}</span><span><b style="font-size:20px">I’m a participant</b><br><span class="mut">Join hunts and teams, complete missions, earn rewards and build your portfolio.</span></span><span class="go">Get started</span></button>
-<button class="rc" onclick="A.pick('b')"><span class="ri" style="background:linear-gradient(135deg,#a8476f,#7a2848)">${ico('up',26)}</span><span><b style="font-size:20px">I’m a startup</b><br><span class="mut">Launch hunts, review work and track customers, campaigns and insights.</span></span><span class="go">Get started</span></button></div>
+<button class="rc" onclick="A.pick('p')"><span class="ri" style="background:linear-gradient(135deg,#ff789f,#fe470a)">${ico('flag',26)}</span><span><b style="font-size:20px">I’m a participant</b><br><span class="mut">Join hunts and teams, complete missions, earn rewards and build your portfolio.</span></span><span class="go">Get started</span></button>
+<button class="rc" onclick="A.pick('b')"><span class="ri" style="background:linear-gradient(135deg,#ffb51f,#3d1f14)">${ico('up',26)}</span><span><b style="font-size:20px">I’m a startup</b><br><span class="mut">Launch hunts, review work and track customers, campaigns and insights.</span></span><span class="go">Get started</span></button></div>
 <p class="small" style="margin-top:18px"><a href="#about">What is HYPE HUNT?</a> · No account needed for the demo.</p></div></div></section>`}
 
 function vAbout(){return `${sec('About HYPE HUNT',`<div class="g2"><div><p style="font-size:19px">HYPE HUNT connects startups that need their first customers with young people who want real marketing experience. Startups launch hunts; participants complete missions in teams; everyone can see what actually worked.</p>
 <p>Most startups cannot afford paid advertising, and most students graduate without marketing work they can show. HYPE HUNT turns that gap into a game with real stakes: real products, real feedback and verified customers.</p></div>
 <div class="card"><h3>Fair play rules</h3><ul style="margin:0;padding-left:20px;display:grid;gap:6px"><li>Only verified first purchases or bookings count as customers.</li><li>Clicks, likes and invites are tracked, but never counted as customers.</li><li>All promotional posts carry an #ad disclosure.</li><li>No spam, fake reviews or invented claims.</li><li>Certificates are issued only for work a business approved.</li></ul></div></div>`,'plain')}
 ${sec('Why it works',`<div class="g4">${[
-['flag','#e8706a','Start with what you have','Startups launch with their existing product and photos. Participants bring the skills and networks they already have.'],
-['clock','#7d4fa8','Choose what you can give','Pick missions by time and effort: a 20-minute share or a weekend campaign. Nobody risks more than they want to.'],
-['team','#3f9b7a','Build it together','Startups, teams and creators shape each campaign together, and both sides leave with something of value.'],
-['bolt','#e0a03c','Turn surprises into ideas','When an experiment fails or feedback is unexpected, the game unlocks new missions built around what you learned.']
+['flag','#ff5a5f','Start with what you have','Startups launch with their existing product and photos. Participants bring the skills and networks they already have.'],
+['clock','#fe470a','Choose what you can give','Pick missions by time and effort: a 20-minute share or a weekend campaign. Nobody risks more than they want to.'],
+['team','#ff9a5c','Build it together','Startups, teams and creators shape each campaign together, and both sides leave with something of value.'],
+['bolt','#ffb51f','Turn surprises into ideas','When an experiment fails or feedback is unexpected, the game unlocks new missions built around what you learned.']
 ].map(([i,c,t,p])=>`<div class="step"><div class="si" style="background:${c}">${ico(i,24)}</div><h3>${t}</h3><p>${p}</p></div>`).join('')}</div>`)}
 ${sec('Team AURA',`<p class="mut">Built for the MNG304 Topic 10 hackathon. All data in this app is invented example data.</p><a class="btn hot" href="#home">Try it now</a>`,'plain')}`}
 
@@ -489,10 +558,10 @@ ${h.id==='glow'&&S.role!=='b'?vLabP():''}
 ${sec(`Missions (${ms.length})`,`<div class="grid">${ms.map(mcard).join('')||'<div class="empty">No missions yet.</div>'}</div>`)}
 ${sec('Teams competing',`<div class="card plain">${ts.map((t,i)=>teamRow(t,i)).join('')||'<div class="empty">No teams yet. Be the first.</div>'}</div><p style="margin-top:14px"><a class="btn ghost" href="#teams">Create or join a team</a></p>`,'plain')}`}
 
-const teamRow=(t,i)=>{const s=tS(t);return `<div class="lb"><span class="pos" style="color:${i<3?['#d9993a','#9aa0a6','#b07250'][i]:'inherit'}">${i+1}</span><div><div class="row" style="gap:10px"><b>${esc(t.name)}</b>${S.team===t.id?'<span class="chip" style="background:var(--hot);color:#fff">Your team</span>':''}</div><div class="row" style="gap:10px;margin-top:4px"><span class="avs">${members(t).map(n=>av(n)).join('')}</span><span class="small mut">${members(t).length}/5 · ${s.done} missions</span></div></div><div style="text-align:right"><div class="num"><b>${nf(s.ip)}</b> <span class="small mut">Impact</span></div><div class="small mut num">${s.cust} customers · ${nf(s.xp)} XP</div></div></div>`};
+const teamRow=(t,i)=>{const s=tS(t);return `<div class="lb"><span class="pos" style="color:${i<3?['#ffb51f','#9aa0a6','#c76b2e'][i]:'inherit'}">${i+1}</span><div><div class="row" style="gap:10px"><b>${esc(t.name)}</b>${S.team===t.id?'<span class="chip" style="background:var(--hot);color:#fff">Your team</span>':''}</div><div class="row" style="gap:10px;margin-top:4px"><span class="avs">${members(t).map(n=>av(n)).join('')}</span><span class="small mut">${members(t).length}/5 · ${s.done} missions</span></div></div><div style="text-align:right"><div class="num"><b>${nf(s.ip)}</b> <span class="small mut">Impact</span></div><div class="small mut num">${s.cust} customers · ${nf(s.xp)} XP</div></div></div>`};
 
 /* adaptive experiment: participants run it, the startup validates it, a new mission unlocks */
-function vLabP(){const st=S.exp;return `<section class="band plain"><div class="wrap"><div class="card" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center"><span style="width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#e0a03c,#c2416f)">${ico(st>=2?'star':'exp',28)}</span>
+function vLabP(){const st=S.exp;return `<section class="band plain"><div class="wrap"><div class="card" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center"><span style="width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ffb51f,#fe470a)">${ico(st>=2?'star':'exp',28)}</span>
 <div>${st===0?`<h3>Your team’s experiment: natural ingredients message</h3><p class="mut">Gloss Bosses posted “Clean, vegan ingredients your lips will love” to 3 student groups. Send the results to GLOW to learn what customers really care about.</p><button class="btn hot" onclick="A.exp(1)">Submit experiment results</button>`
 :st===1?`<h3>Results sent to GLOW</h3><p class="mut" style="margin:0">GLOW is reading the customer feedback. If they spot something new, a new mission unlocks for your team.</p>`
 :`<h3>New opportunity unlocked: price-focused campaign</h3><p class="mut">GLOW learned that customers care more about price than ingredients. Create a message about value and compare it with the first one. Worth 200 XP.</p><a class="btn hot" href="#mission-price">Open the new mission</a>`}</div></div></div></section>`}
@@ -512,10 +581,10 @@ const days=[...Array(7)].map((_,i)=>i),dueSet=new Set(up.map(m=>m.due));
 const tl=up.slice(0,4),hours=['9 AM','11 AM','2 PM','5 PM'];
 return `<section class="band"><div class="wrap g2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start">
 <div class="contour"><h1 style="margin:0">Hi ${esc(S.name)}</h1><p class="mut" style="margin:4px 0 18px">${prog.length} missions in progress · ${wait} waiting for review</p>
-<a class="inner" href="#hunt-${fh.id}"><b style="font-size:18px">${esc(fh.brand)}: ${esc(fh.title)}</b><div class="small" style="color:#ffdbe6">${me?esc(me.name)+' · rank '+rank+' of '+allT().filter(t=>t.hunt===me.hunt).length:'Solo hunter'}</div><div class="row sp small" style="margin-top:10px"><span>${fh.due} days left</span><span>View</span></div></a>
-<div class="row sp" style="margin:22px 0 12px"><h3 style="margin:0;color:#fff">My progress</h3><span class="small" style="color:#ffdbe6">Level ${L.l} · ${500-L.in} XP to go</span></div>
+<a class="inner" href="#hunt-${fh.id}"><b style="font-size:18px">${esc(fh.brand)}: ${esc(fh.title)}</b><div class="small" style="color:#fff1d6">${me?esc(me.name)+' · rank '+rank+' of '+allT().filter(t=>t.hunt===me.hunt).length:'Solo hunter'}</div><div class="row sp small" style="margin-top:10px"><span>${fh.due} days left</span><span>View</span></div></a>
+<div class="row sp" style="margin:22px 0 12px"><h3 style="margin:0;color:#fff">My progress</h3><span class="small" style="color:#fff1d6">Level ${L.l} · ${500-L.in} XP to go</span></div>
 <div class="tiles"><a class="tile" href="#portfolio" style="text-decoration:none"><b>${myWorks().length}</b><span>Done</span></a><div class="tile"><b>${prog.length}</b><span>In progress</span></div><div class="tile"><b>${S.joined.length}</b><span>Hunts joined</span></div><div class="tile"><b>${wait}</b><span>Waiting for review</span></div></div>
-<div class="row sp small" style="margin-top:16px;color:#ffdbe6"><span>${nf(S.xp)} Skill XP</span><span>${nf(S.ip)} Impact</span><span>${S.badges.length} badges</span></div></div>
+<div class="row sp small" style="margin-top:16px;color:#fff1d6"><span>${nf(S.xp)} Skill XP</span><span>${nf(S.ip)} Impact</span><span>${S.badges.length} badges</span></div></div>
 <div class="card"><div class="row sp"><h3 style="margin:0">${TODAY.toLocaleDateString('en-GB',{month:'long'})}</h3><span class="small mut">Mission deadlines</span></div>
 <div class="dstrip" style="margin-top:12px">${days.map(i=>{const d=addD(i);return `<div class="dpill ${i===0?'on':''} ${dueSet.has(i)?'has':''}"><b>${d.getDate()}</b><span>${d.toLocaleDateString('en-GB',{weekday:'short'})}</span></div>`}).join('')}</div>
 <h3 style="margin:14px 0 12px">Ongoing</h3><div class="tl">${tl.map((m,i)=>`${i===1?`<div class="now">Now</div>`:''}<span class="t">${hours[i]}</span><a class="ev" href="#mission-${m.id}"><b>${esc(m.t)}</b><small>${esc((getH(m.hunt)||HUNTS[0]).brand)} · due ${fd(m.due)} · ${m.xp} XP</small></a>`).join('')||'<span></span><div class="empty">Join a hunt to see missions here.</div>'}</div></div></div></section>
@@ -583,26 +652,26 @@ function vBoard(){const seg=`<div class="seg" role="group" aria-label="Leaderboa
 let body;if(LBV==='teams'){const ts=allT().filter(t=>t.hunt===LBH).sort((a,b)=>tS(b).ip-tS(a).ip);
  body=`<div class="row" style="margin-bottom:14px"><label for="lbh" style="margin:0">Hunt</label><select id="lbh" style="width:auto" onchange="A.lbh(this.value)">${allH().map(h=>`<option value="${h.id}" ${LBH===h.id?'selected':''}>${esc(h.brand)}</option>`).join('')}</select></div><div class="card plain">${ts.map((t,i)=>teamRow(t,i)).join('')||'<div class="empty">No teams in this hunt yet.</div>'}</div>`}
 else{const ps=[];allT().forEach(t=>{const mem=members(t);mem.forEach((n,i)=>{if(n===S.name)return;ps.push({n,t,xp:Math.round(tS(t).xp*[.28,.23,.2,.16,.13][i%5]),ip:Math.round(tS(t).ip*[.13,.28,.2,.23,.16][i%5])})})});ps.push({n:S.name,t:getT(S.team),xp:S.xp,ip:S.ip,me:1});ps.sort((a,b)=>b.ip-a.ip);
- body=`<div class="card plain">${ps.slice(0,15).concat(ps.findIndex(p=>p.me)>=15?[ps.find(p=>p.me)]:[]).map(p=>{const i=ps.indexOf(p);return `<div class="lb" style="${p.me?'background:color-mix(in srgb,var(--hot) 12%,transparent);border-radius:12px;padding-inline:8px':''}"><span class="pos" style="color:${i<3?['#d9993a','#9aa0a6','#b07250'][i]:'inherit'}">${i+1}</span><div class="row" style="gap:10px;flex-wrap:nowrap">${av(p.n)}<div><b>${esc(p.n)}${p.me?' (you)':''}</b><div class="small mut">${p.t?esc(p.t.name):'Solo'}</div></div></div><div style="text-align:right"><b class="num">${nf(p.ip)}</b> <span class="small mut">Impact</span><div class="small mut num">${nf(p.xp)} XP</div></div></div>`}).join('')}</div>`}
+ body=`<div class="card plain">${ps.slice(0,15).concat(ps.findIndex(p=>p.me)>=15?[ps.find(p=>p.me)]:[]).map(p=>{const i=ps.indexOf(p);return `<div class="lb" style="${p.me?'background:color-mix(in srgb,var(--hot) 12%,transparent);border-radius:12px;padding-inline:8px':''}"><span class="pos" style="color:${i<3?['#ffb51f','#9aa0a6','#c76b2e'][i]:'inherit'}">${i+1}</span><div class="row" style="gap:10px;flex-wrap:nowrap">${av(p.n)}<div><b>${esc(p.n)}${p.me?' (you)':''}</b><div class="small mut">${p.t?esc(p.t.name):'Solo'}</div></div></div><div style="text-align:right"><b class="num">${nf(p.ip)}</b> <span class="small mut">Impact</span><div class="small mut num">${nf(p.xp)} XP</div></div></div>`}).join('')}</div>`}
 return sec('Leaderboard',`<div class="row sp" style="margin-bottom:16px"><p class="mut" style="margin:0">Ranked by Impact Points: real results first.</p>${seg}</div>${body}`)}
 
-const OFFERS=()=>HUNTS.map((h,i)=>({h,txt:h.rewards[0],req:[500,1500,2500,4000][i],code:`${h.id.toUpperCase()}-${S.name.normalize('NFD').replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,5)}${20+i*5}`}));
+const OFFERS=()=>HUNTS.map((h,i)=>({h,txt:h.rewards[0],req:500+i*600,code:`${h.id.toUpperCase()}-${S.name.normalize('NFD').replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,5)}${20+i*5}`}));
 const certList=()=>myWorks().filter(w=>w.fb);
 function certBlock(){const cs=certList();return `<h2 style="margin-top:36px">Certificates</h2><p class="mut">Issued only for work a business approved.</p><div class="grid">${cs.map((w,i)=>`<div class="card" style="border-top:6px solid var(--hot)"><span class="small mut">Certificate of approved work</span><h3 style="margin:6px 0">${esc(w.t)}</h3><p class="small">${esc(S.name)} · verified by ${esc(w.brand)} · ${fd(w.d)}</p><div class="row"><button class="btn sm" onclick="A.cert(${i})">View and download</button><button class="btn sm ghost" onclick="A.share(${i})">Copy LinkedIn post</button></div></div>`).join('')||'<div class="empty">Get a mission approved to earn your first certificate.</div>'}</div>`}
 function vRewards(){const L=lvlOf(S.xp);
-return sec('Rewards and badges',`<div class="g2" style="grid-template-columns:auto minmax(0,1fr);align-items:center"><div style="color:var(--hot)">${ring(L.in,500,'#e8706a',150,'Level '+L.l)}</div><div class="kpis"><div class="kpi"><div class="l">Skill XP</div><div class="v num">${nf(S.xp)}</div><div class="d">Effort and creativity</div></div><div class="kpi"><div class="l">Impact Points</div><div class="v num">${nf(S.ip)}</div><div class="d">Real business results</div></div><div class="kpi"><div class="l">Verified customers</div><div class="v num">${S.cust}</div><div class="d">300 Impact each</div></div></div></div>
+return sec('Rewards and badges',`<div class="g2" style="grid-template-columns:auto minmax(0,1fr);align-items:center"><div style="color:var(--hot)">${ring(L.in,500,'#ff5a5f',150,'Level '+L.l)}</div><div class="kpis"><div class="kpi"><div class="l">Skill XP</div><div class="v num">${nf(S.xp)}</div><div class="d">Effort and creativity</div></div><div class="kpi"><div class="l">Impact Points</div><div class="v num">${nf(S.ip)}</div><div class="d">Real business results</div></div><div class="kpi"><div class="l">Verified customers</div><div class="v num">${S.cust}</div><div class="d">300 Impact each</div></div></div></div>
 <h2 style="margin-top:36px">Badges</h2><div class="g4">${BADGES.map(b=>badge(b,!S.badges.includes(b[0]))).join('')}</div>
 <h2 style="margin-top:36px">Discounts and offers</h2><div class="grid">${OFFERS().map(o=>{const ok=S.ip>=o.req;return `<div class="card" style="${ok?'':'opacity:.65'}"><div class="row">${logo(o.h,36)}<b>${esc(o.h.brand)}</b></div><p style="margin:10px 0">${esc(o.txt)}</p>${ok?`<div class="row sp"><span class="disp" style="font-size:18px">${o.code}</span><button class="btn sm hot" onclick="A.copy('${o.code}')">Copy code</button></div>`:`<div class="small mut row" style="gap:6px">${ico('lock',16)} Unlocks at ${nf(o.req)} Impact (${nf(o.req-S.ip)} to go)</div><div class="bar" style="margin-top:6px"><i style="width:${pct(S.ip,o.req)}%"></i></div>`}</div>`}).join('')}</div>
 ${certBlock()}`)}
 
 function vPortfolio(){const ws=myWorks(),L=lvlOf(S.xp),skills=[...new Set(ws.map(w=>catOf(w.cat).name))];
-return `<section class="band" style="background:var(--dk);color:#f5f2ee"><div class="wrap row" style="gap:22px"><span class="av" style="width:96px;height:96px;font-size:40px;border:0;background:#e8706a">${esc(S.name.slice(0,1).toUpperCase())}</span><div style="flex:1"><h1 style="margin:0 0 6px">${esc(S.name)}</h1><p style="margin:0 0 10px;color:#cfc8d2">Marketing creator · Level ${L.l} · ${getT(S.team)?esc(getT(S.team).name):'Solo hunter'}</p><div class="row" style="gap:6px">${skills.map(s=>`<span class="chip" style="background:#ffffff1a;color:#fff">${esc(s)}</span>`).join('')}</div></div><button class="btn" style="background:#fff;color:var(--dk);border-color:#fff" onclick="A.profile()">Copy profile summary</button></div></section>
+return `<section class="band" style="background:var(--dk);color:#f5f2ee"><div class="wrap row" style="gap:22px"><span class="av" style="width:96px;height:96px;font-size:40px;border:0;background:#ff5a5f">${esc(S.name.slice(0,1).toUpperCase())}</span><div style="flex:1"><h1 style="margin:0 0 6px">${esc(S.name)}</h1><p style="margin:0 0 10px;color:#cfc8d2">Marketing creator · Level ${L.l} · ${getT(S.team)?esc(getT(S.team).name):'Solo hunter'}</p><div class="row" style="gap:6px">${skills.map(s=>`<span class="chip" style="background:#ffffff1a;color:#fff">${esc(s)}</span>`).join('')}</div></div><button class="btn" style="background:#fff;color:var(--dk);border-color:#fff" onclick="A.profile()">Copy profile summary</button></div></section>
 <section class="band"><div class="wrap"><div class="kpis"><div class="kpi"><div class="l">Approved works</div><div class="v num">${ws.length}</div></div><div class="kpi"><div class="l">Skill XP</div><div class="v num">${nf(S.xp)}</div></div><div class="kpi"><div class="l">Verified customers</div><div class="v num">${S.cust}</div></div><div class="kpi"><div class="l">Badges</div><div class="v num">${S.badges.length}</div></div></div>
 <h2 style="margin-top:36px">Approved work</h2><div class="grid">${ws.map(w=>{const c=catOf(w.cat);return `<article class="card" style="padding:0;overflow:hidden"><div style="height:120px;background:${c.col};display:grid;place-items:center;color:#fff">${ico(c.id,56,1.6)}</div><div style="padding:16px"><span class="chip">${c.name}</span><h3 style="margin:10px 0 4px">${esc(w.t)}</h3><p class="small mut">${esc(w.brand)} · ${fd(w.d)} · ${w.xp} XP${w.likes?` · ${ico('heart',14)} liked`:''}</p>${w.fb?`<p class="quote small" style="--c:${c.col};margin:0">“${esc(w.fb)}” <span class="mut">— ${esc(w.brand)}</span></p>`:''}${w.badge?`<p class="small" style="margin:8px 0 0"><b>Special badge:</b> ${esc(w.badge)}</p>`:''}</div></article>`}).join('')}</div>
 <h2 style="margin-top:36px">Badges</h2><div class="g4">${BADGES.filter(b=>S.badges.includes(b[0])).map(b=>badge(b)).join('')}</div>
 ${certBlock()}</div></section>`}
 
-const certSvg=w=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800"><rect width="1200" height="800" fill="#fff"/><rect x="24" y="24" width="1152" height="752" fill="none" stroke="#e8706a" stroke-width="12"/><circle cx="1040" cy="160" r="70" fill="#e8706a"/><circle cx="1040" cy="160" r="40" fill="none" stroke="#5e1d3a" stroke-width="10"/><circle cx="1040" cy="160" r="12" fill="#5e1d3a"/><text x="100" y="150" font-family="Arial Black,Arial,sans-serif" font-size="34" font-weight="900" fill="#5e1d3a">HYPE HUNT</text><text x="100" y="250" font-family="Arial,sans-serif" font-size="30" fill="#5f5a64">Certificate of approved work</text><text x="100" y="360" font-family="Arial Black,Arial,sans-serif" font-size="72" font-weight="900" fill="#5e1d3a">${esc(S.name)}</text><text x="100" y="440" font-family="Arial,sans-serif" font-size="32" fill="#5e1d3a">completed and had approved: ${esc(w.t)}</text><text x="100" y="500" font-family="Arial,sans-serif" font-size="28" fill="#5f5a64">Verified by ${esc(w.brand)} · ${w.xp} Skill XP · ${esc(catOf(w.cat).name)}</text><text x="100" y="600" font-family="Arial,sans-serif" font-size="26" fill="#5e1d3a" font-style="italic">“${esc(w.fb)}”</text><text x="100" y="710" font-family="Arial,sans-serif" font-size="22" fill="#5f5a64">Issued ${addD(w.d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})} · Prototype certificate with invented example data</text></svg>`;
+const certSvg=w=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800"><rect width="1200" height="800" fill="#fff"/><rect x="24" y="24" width="1152" height="752" fill="none" stroke="#ff5a5f" stroke-width="12"/><circle cx="1040" cy="160" r="70" fill="#ff5a5f"/><circle cx="1040" cy="160" r="40" fill="none" stroke="#3d1f14" stroke-width="10"/><circle cx="1040" cy="160" r="12" fill="#3d1f14"/><text x="100" y="150" font-family="Arial Black,Arial,sans-serif" font-size="34" font-weight="900" fill="#3d1f14">HYPE HUNT</text><text x="100" y="250" font-family="Arial,sans-serif" font-size="30" fill="#5f5a64">Certificate of approved work</text><text x="100" y="360" font-family="Arial Black,Arial,sans-serif" font-size="72" font-weight="900" fill="#3d1f14">${esc(S.name)}</text><text x="100" y="440" font-family="Arial,sans-serif" font-size="32" fill="#3d1f14">completed and had approved: ${esc(w.t)}</text><text x="100" y="500" font-family="Arial,sans-serif" font-size="28" fill="#5f5a64">Verified by ${esc(w.brand)} · ${w.xp} Skill XP · ${esc(catOf(w.cat).name)}</text><text x="100" y="600" font-family="Arial,sans-serif" font-size="26" fill="#3d1f14" font-style="italic">“${esc(w.fb)}”</text><text x="100" y="710" font-family="Arial,sans-serif" font-size="22" fill="#5f5a64">Issued ${addD(w.d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})} · Prototype certificate with invented example data</text></svg>`;
 /*@P2*/
 /* ---------- business pages (demo startup: GLOW) ---------- */
 const BIZ=()=>HUNTS[0];
@@ -622,8 +691,8 @@ const pend=()=>S.subs.filter(s=>{const m=getM(s.m);return s.st==='pending'&&m&&m
 function vBDash(){const h=BIZ(),g=hGot(h),ts=allT().filter(t=>t.hunt===h.id).sort((a,b)=>tS(b).cust-tS(a).cust),p=pend();lineFig('gl',h);
 return `<section class="band"><div class="wrap"><div class="g2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch">
 <div class="contour"><div class="row" style="gap:14px">${logo(h,52)}<div><h1 style="margin:0">Hi ${esc(h.brand.split(' ')[0])}</h1><p class="mut" style="margin:2px 0 0">${p} submission${p===1?' is':'s are'} waiting for review</p></div></div>
-<a class="inner" href="#b-review" style="margin-top:18px"><b style="font-size:18px">${esc(h.title)}</b><div class="small" style="color:#ffdbe6">${h.due} days left · ${ts.length} teams · ${ts.reduce((a,t)=>a+members(t).length,0)} participants</div><div class="row sp small" style="margin-top:10px"><span>Review work</span><span>Open</span></div></a>
-<div class="row sp" style="margin:22px 0 12px"><h3 style="margin:0;color:#fff">Campaign review</h3><a class="small" style="color:#ffdbe6" href="#b-stats">Analytics</a></div>
+<a class="inner" href="#b-review" style="margin-top:18px"><b style="font-size:18px">${esc(h.title)}</b><div class="small" style="color:#fff1d6">${h.due} days left · ${ts.length} teams · ${ts.reduce((a,t)=>a+members(t).length,0)} participants</div><div class="row sp small" style="margin-top:10px"><span>Review work</span><span>Open</span></div></a>
+<div class="row sp" style="margin:22px 0 12px"><h3 style="margin:0;color:#fff">Campaign review</h3><a class="small" style="color:#fff1d6" href="#b-stats">Analytics</a></div>
 <div class="tiles"><div class="tile"><b>${g}</b><span>Verified customers</span></div><div class="tile"><b>${h.goal-g}</b><span>To go</span></div><div class="tile"><b>${(g/h.clicks*100).toFixed(1)}%</b><span>Conversion</span></div><div class="tile"><b>+${series(h)[7]-series(h)[6]}</b><span>This week</span></div></div>
 <div class="row" style="margin-top:18px"><a class="btn" style="background:#fff;color:var(--blue);border-color:#fff" href="#b-new">Launch a new hunt</a></div></div>
 <div class="card" style="display:grid;place-items:center;text-align:center">${ring(g,h.goal,h.col,190,'of 100')}<p style="margin:10px 0 0"><b>${h.goal-g} customers to go</b></p><p class="note" style="margin:4px 0 0">Only verified first purchases count</p></div></div>
@@ -674,7 +743,7 @@ return sec('Team comparison',`<p class="mut">Which teams and which strategies br
 
 let SH='glow';
 function vBStats(){const h=getH(SH)||BIZ(),g=hGot(h),ts=allT().filter(t=>t.hunt===h.id).sort((a,b)=>tS(b).cust-tS(a).cust),cats=Object.entries(h.cats||{}).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);lineFig('sl',h);
-const fun=[['Estimated reach',h.reach,'#f6c9d6','estimate from social platforms'],['Link clicks',h.clicks,'#eb9ab4','tracked'],['Sign-ups / leads',h.leads,'#d6457a','not yet customers'],['Verified customers',g,'#7d4fa8','first purchase confirmed']];
+const fun=[['Estimated reach',h.reach,'#ffe4b3','estimate from social platforms'],['Link clicks',h.clicks,'#ff9a5c','tracked'],['Sign-ups / leads',h.leads,'#ff789f','not yet customers'],['Verified customers',g,'#fe470a','first purchase confirmed']];
 return sec(`${esc(h.brand)}: ${g} of ${h.goal} customers, ${h.goal-g} to go`,`<div class="row sp" style="margin-bottom:18px"><p class="mut" style="margin:0">Only verified first purchases count as customers. Reach is estimated; clicks and leads are tracked.</p><div><label for="shs" class="small">Hunt</label><select id="shs" style="width:auto" onchange="A.sh(this.value)">${allH().map(x=>`<option value="${x.id}" ${x.id===h.id?'selected':''}>${esc(x.brand)}</option>`).join('')}</select></div></div>
 <div class="kpis"><div class="kpi"><div class="l">Verified customers</div><div class="v num">${g}/${h.goal}</div></div><div class="kpi"><div class="l">Remaining</div><div class="v num">${h.goal-g}</div></div><div class="kpi"><div class="l">Conversion rate</div><div class="v num">${h.clicks?(g/h.clicks*100).toFixed(1):0}%</div><div class="d">clicks to customers</div></div><div class="kpi"><div class="l">Reach</div><div class="v num">${nf(h.reach)}</div><div class="d">estimated</div></div><div class="kpi"><div class="l">Link clicks</div><div class="v num">${nf(h.clicks)}</div></div><div class="kpi"><div class="l">Sign-ups</div><div class="v num">${nf(h.leads)}</div><div class="d">leads</div></div><div class="kpi"><div class="l">Referrals</div><div class="v num">${h.refs}</div><div class="d">successful</div></div><div class="kpi"><div class="l">Satisfaction</div><div class="v num">${h.sat}/5</div><div class="d">customer feedback</div></div></div>
 <div class="g2" style="margin-top:24px;grid-template-columns:auto minmax(0,1fr)"><div class="card plain" style="text-align:center;display:grid;place-items:center">${ring(g,h.goal,h.col,190,'customers')}<p class="small" style="margin:8px 0 0">${pct(g,h.goal)}% of the goal · ${h.due} days left</p></div>
@@ -694,8 +763,8 @@ ${st===0?`<p class="mut" style="margin-top:12px">The team is still running this 
 <p style="margin:14px 0 6px"><b>What customers said</b></p>${VOICES.slice(0,3).map(v=>`<p class="quote small" style="margin:0 0 8px">${v[1]}</p>`).join('')}
 ${st===1?`<div class="unlock" style="margin-top:12px"><b>Insight: price matters more than ingredients.</b><p class="small" style="margin:4px 0 10px">Validate it to unlock a price-focused mission for all teams.</p><button class="btn hot" onclick="A.exp(2)">Validate insight and unlock mission</button></div>`:''}
 ${st===2?`<div class="unlock" style="margin-top:12px"><b>Price-focused campaign unlocked for all teams.</b><p class="small" style="margin:4px 0 10px">Teams are now testing a value message against the original.</p><button class="btn ghost sm" onclick="A.exp(3)">Simulate results</button></div>`:''}
-${st>=3?`<div style="margin-top:12px">${[['Natural ingredients message',2,'#eb9ab4'],['€12, lasts all day',9,'#c2416f']].map(([l,v,c])=>`<div class="row sp small" style="margin-top:8px"><span>${l}</span><b class="num">${v} verified buys</b></div><div class="bar" style="height:14px;margin-top:4px"><i style="width:${v*10}%;--c:${c}"></i></div>`).join('')}<p class="small" style="margin:10px 0 0">The value message converted 4.5× better. Lead with value in new missions.</p></div>`:''}`}</div>
-<div class="card"><h3>What customers care about</h3><p class="note">Mentions in participant research, weighted by how often they came up</p>${hbars(themes.map(([t,v])=>[t,v,'#c2416f']),themes[0][1])}<p class="small" style="margin:6px 0 0"><b>Satisfaction:</b> ${h.sat}/5 from verified customers</p></div></div>
+${st>=3?`<div style="margin-top:12px">${[['Natural ingredients message',2,'#ff9a5c'],['€12, lasts all day',9,'#fe470a']].map(([l,v,c])=>`<div class="row sp small" style="margin-top:8px"><span>${l}</span><b class="num">${v} verified buys</b></div><div class="bar" style="height:14px;margin-top:4px"><i style="width:${v*10}%;--c:${c}"></i></div>`).join('')}<p class="small" style="margin:10px 0 0">The value message converted 4.5× better. Lead with value in new missions.</p></div>`:''}`}</div>
+<div class="card"><h3>What customers care about</h3><p class="note">Mentions in participant research, weighted by how often they came up</p>${hbars(themes.map(([t,v])=>[t,v,'#fe470a']),themes[0][1])}<p class="small" style="margin:6px 0 0"><b>Satisfaction:</b> ${h.sat}/5 from verified customers</p></div></div>
 <h2 style="margin-top:32px">Customer voices</h2><div class="grid">${VOICES.map(v=>`<div class="card"><span class="chip">${v[0]}</span><p style="margin:10px 0 6px;font-size:17px">${v[1]}</p><span class="small mut">${v[2]}</span></div>`).join('')}</div>`)}
 
 /* ---------- router + header ---------- */
@@ -708,7 +777,7 @@ const PONLY=['explore','startups','missions','team','teams','leaderboard','rewar
 function hdr(cur){const nav=S.role==='p'?PN:S.role==='b'?BN:[];const base=cur.split('-')[0]==='b'?cur:cur;
 $('#nav').innerHTML=nav.map(([k,l])=>`<a href="#${k}" class="${cur===k?'on':''}">${l}</a>`).join('')+(S.role?`<div class="navrole"><button class="btn sm ghost" onclick="A.logout()">Switch role</button></div>`:'');
 const lvl=1+Math.floor(S.xp/500);
-$('#hr').innerHTML=S.role==='p'?`<a class="me" href="#portfolio" title="Your profile">${av(S.name,'#c2416f')}<span class="num">Lv ${lvl}</span></a><button class="btn sm ghost sw" onclick="A.logout()">Switch role</button>`:S.role==='b'?`<a class="me" href="#b-dash">${logo(HUNTS[0],32)}<span>GLOW</span></a><button class="btn sm ghost sw" onclick="A.logout()">Switch role</button>`:'';
+$('#hr').innerHTML=S.role==='p'?`<a class="me" href="#portfolio" title="Your profile">${av(S.name,'#fe470a')}<span class="num">Lv ${lvl}</span></a><button class="btn sm ghost sw" onclick="A.logout()">Switch role</button>`:S.role==='b'?`<a class="me" href="#b-dash">${logo(HUNTS[0],32)}<span>GLOW</span></a><button class="btn sm ghost sw" onclick="A.logout()">Switch role</button>`:'';
 $('#menuBtn').style.visibility=S.role?'visible':'hidden';
 const tabs=S.role==='p'?PT:S.role==='b'?BT:[];$('#tabs').innerHTML=tabs.map(([k,l,i])=>`<a href="#${k}" class="${cur===k?'on':''}">${ico(i,22)}${l}</a>`).join('');document.body.classList.toggle('app',!!S.role)}
 const lockPage=(who,r)=>sec(`This is the ${who} area`,`<div class="empty">${ico('lock',28)}<br>You are using HYPE HUNT as a ${r==='p'?'startup':'participant'}. ${who==='startup'?'Statistics, customer acquisition and insights are only available to startups.':'Missions, teams and rewards are for participants.'}<br><br><button class="btn hot" onclick="A.pick('${r}')">Switch to ${who}</button></div>`);
@@ -733,7 +802,7 @@ const rr=()=>{const y=window.scrollY;route();window.scrollTo(0,y)};
 
 /* ---------- actions ---------- */
 let TT;
-const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(TT);TT=setTimeout(()=>t.classList.remove('show'),2600)};
+const toast=m=>{const t=$('#toast');clearTimeout(TT);t.classList.remove('show');void t.offsetWidth;t.textContent=m;t.classList.add('show');TT=setTimeout(()=>t.classList.remove('show'),2800)};
 const dlg=html=>{$('#dlgRoot').innerHTML=`<div class="dlg" onclick="if(event.target===this)A.close()"><div role="dialog" aria-modal="true">${html}</div></div>`;const f=$('#dlgRoot input,#dlgRoot button');f&&f.focus()};
 const A=window.A={
  close(){$('#dlgRoot').innerHTML=''},
