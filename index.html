@@ -244,7 +244,7 @@ input,select,textarea{background:#fff;border-color:#ffd28a;border-radius:16px}
 .rc{display:flex;gap:16px;align-items:center;background:#ffffff;border-radius:26px;padding:18px 20px;text-decoration:none;box-shadow:0 14px 32px -22px #fe470a80;border:2px solid transparent;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
 .rc:hover{border-color:var(--hot)}
 .rc .ri{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
-.rc .go{margin-left:auto;background:#fff;border-radius:999px;padding:10px 16px;font-weight:600;box-shadow:0 8px 18px -10px #fe470a;white-space:nowrap}
+.rc .go{flex:none;margin-left:auto;background:#fff;border-radius:999px;padding:10px 16px;font-weight:600;box-shadow:0 8px 18px -10px #fe470a;white-space:nowrap}
 .tabbar{display:none}
 .me span{color:var(--dk)}
 @media(max-width:1180px){.hr .sw{display:none}}
@@ -418,7 +418,7 @@ const DIFF=['Easy','Medium','Hard'];
 
 /* product drawings */
 /* real product photos (LOOP Wear keeps its drawing) */
-const PHOTO={loop:['img/loop.png','50% 30%'],glow:['img/glow.webp','50% 45%'],brew:['img/brew.png','60% 50%'],pedal:['img/pedal.webp','45% 50%'],nook:['img/nook.webp','50% 50%'],moova:['img/moova.png','45% 60%'],wagly:['img/wagly.png','50% 75%'],sprout:['img/sprout.webp','50% 45%']};
+const PHOTO={loop:['img/loop.png','50% 30%'],glow:['img/glow.webp','50% 45%'],brew:['img/brew.png','62% 55%'],pedal:['img/pedal.webp','45% 50%'],nook:['img/nook.webp','50% 50%'],moova:['img/moova.png','45% 60%'],wagly:['img/wagly.png','50% 75%'],sprout:['img/sprout.webp','50% 45%']};
 const art=(h,s=120)=>PHOTO[h.id]?`<img class="ph" src="${PHOTO[h.id][0]}" alt="${esc(h.brand)} product" style="object-position:${PHOTO[h.id][1]}" loading="lazy">`:art0(h,s);
 const art0=(h,s=120)=>{const c=h.col;const g={
 glow:`<ellipse cx="60" cy="108" rx="26" ry="5" fill="#0002"/><rect x="47" y="44" width="26" height="62" rx="7" fill="${c}"/><rect x="51" y="50" width="6" height="48" rx="3" fill="#fff" opacity=".45"/><rect x="49" y="14" width="22" height="34" rx="5" fill="#3d1f14"/><rect x="53" y="18" width="4" height="24" rx="2" fill="#fff" opacity=".25"/><circle cx="88" cy="34" r="5" fill="${c}" opacity=".6"/><circle cx="30" cy="54" r="3.5" fill="${c}" opacity=".5"/>`,
@@ -984,6 +984,9 @@ Object.assign(A,{
 $('#menuBtn').onclick=()=>{const o=$('#top').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')A.close()});
 window.addEventListener('hashchange',route);
+/* opening the link always starts on the homepage (role choice); progress is kept, and a reload in the same tab stays where you are */
+(()=>{let fresh=true;try{fresh=!sessionStorage.getItem('hh-open');sessionStorage.setItem('hh-open','1')}catch(e){}
+ if(fresh){S.role=null;save();if(location.hash&&location.hash!=='#home'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}})();
 route();
 }
 </script>
