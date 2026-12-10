@@ -6,6 +6,8 @@
 <title>HYPE HUNT</title>
 <meta name="claude:search" content="HYPE HUNT is a gamified marketing app where you first choose to enter as a Participant or a Startup. Participants discover hunts, join teams, complete missions, earn rewards and build a portfolio; startups launch hunts, review work and see campaign statistics and customer insights. Soft pink mobile-app design with berry cards, rounded tiles and geometric illustrations, like a task-manager app.">
 <meta name="theme-color" content="#fff8ec">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="apple-touch-icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -233,6 +235,9 @@ input,select,textarea{background:#fff;border-color:#ffd28a;border-radius:16px}
 .wel{min-height:calc(100svh - 64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .arch{background:#ffffff;border-radius:220px 220px 36px 36px;padding:36px 28px 30px;box-shadow:0 30px 60px -36px #fe470a;max-width:460px;width:100%;justify-self:center}
 .arch svg{width:100%;height:auto;display:block}
+.wel{align-content:center;align-items:start;row-gap:22px}
+.wel .banner{grid-column:1/-1;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:32px;display:block;box-shadow:0 30px 60px -36px #fe470a}
+.logo img{width:32px;height:32px;display:block}
 .rc{display:flex;gap:16px;align-items:center;background:#ffffff;border-radius:26px;padding:18px 20px;text-decoration:none;box-shadow:0 14px 32px -22px #fe470a80;border:2px solid transparent;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
 .rc:hover{border-color:var(--hot)}
 .rc .ri{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
@@ -315,7 +320,7 @@ body.app{padding-bottom:96px}
 <body>
 <header class="top" id="top">
   <div class="hd">
-    <a class="logo" href="#home" aria-label="HYPE HUNT home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#fe470a"/><circle cx="16" cy="16" r="9" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="16" cy="16" r="3" fill="#fff"/><path d="M16 3v6M16 23v6M3 16h6M23 16h6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span>HYPE HUNT</span></a>
+    <a class="logo" href="#home" aria-label="HYPE HUNT home"><img src="img/logo.png" alt="" width="32" height="32"><span>HYPE HUNT</span></a>
     <nav id="nav" aria-label="Main"></nav>
     <div class="hr" id="hr"></div>
     <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -384,7 +389,7 @@ const DIFF=['Easy','Medium','Hard'];
 
 /* product drawings */
 /* real product photos (LOOP Wear keeps its drawing) */
-const PHOTO={glow:['img/glow.webp','50% 45%'],brew:['img/brew.png','60% 50%'],pedal:['img/pedal.webp','45% 50%'],nook:['img/nook.webp','50% 50%'],moova:['img/moova.png','45% 60%'],wagly:['img/wagly.png','50% 75%'],sprout:['img/sprout.webp','50% 45%']};
+const PHOTO={loop:['img/loop.png','50% 30%'],glow:['img/glow.webp','50% 45%'],brew:['img/brew.png','60% 50%'],pedal:['img/pedal.webp','45% 50%'],nook:['img/nook.webp','50% 50%'],moova:['img/moova.png','45% 60%'],wagly:['img/wagly.png','50% 75%'],sprout:['img/sprout.webp','50% 45%']};
 const art=(h,s=120)=>PHOTO[h.id]?`<img class="ph" src="${PHOTO[h.id][0]}" alt="${esc(h.brand)} product" style="object-position:${PHOTO[h.id][1]}" loading="lazy">`:art0(h,s);
 const art0=(h,s=120)=>{const c=h.col;const g={
 glow:`<ellipse cx="60" cy="108" rx="26" ry="5" fill="#0002"/><rect x="47" y="44" width="26" height="62" rx="7" fill="${c}"/><rect x="51" y="50" width="6" height="48" rx="3" fill="#fff" opacity=".45"/><rect x="49" y="14" width="22" height="34" rx="5" fill="#3d1f14"/><rect x="53" y="18" width="4" height="24" rx="2" fill="#fff" opacity=".25"/><circle cx="88" cy="34" r="5" fill="${c}" opacity=".6"/><circle cx="30" cy="54" r="3.5" fill="${c}" opacity=".5"/>`,
@@ -558,11 +563,11 @@ const waves=[0,1,2,3,4,5].map(i=>`<path d="M${70+i*9} 0C${70+i*9} 70 ${150+i*9} 
 const dot=[[40,20],[52,20],[100,160],[188,96],[128,214]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#3d1f14"/>`).join('');
 return `<svg viewBox="0 0 240 240" role="img" aria-label="Geometric pattern of pink circles and flowing lines"><defs><clipPath id="arc"><path d="M0 120A120 120 0 0 1 240 120V240H0z"/></clipPath></defs><g clip-path="url(#arc)">${g}${waves}${dot}</g></svg>`};
 function vWelcome(){return `<section class="band"><div class="wrap wel">
-<div class="arch">${geo()}</div>
-<div><h1 style="font-size:clamp(36px,5.4vw,60px)">Turn marketing into a game.</h1><p style="font-size:19px;color:var(--mut);max-width:30em">Discover brands. Complete missions. Earn rewards. Help startups grow. How do you want to use HYPE HUNT?</p>
-<div style="display:grid;gap:14px;margin-top:22px">
+<img class="banner" src="img/banner.webp" alt="HYPE HUNT: Turn marketing into a game" width="2000" height="667">
+<div><h1 style="font-size:clamp(32px,4.4vw,52px);margin-top:0">How do you want to play?</h1><p style="font-size:19px;color:var(--mut);max-width:30em">Discover brands. Complete missions. Earn rewards. Help startups grow. Pick your side to start.</p></div>
+<div><div style="display:grid;gap:14px">
 <button class="rc" onclick="A.pick('p')"><span class="ri" style="background:linear-gradient(135deg,#ff789f,#fe470a)">${ico('flag',26)}</span><span><b style="font-size:20px">I’m a participant</b><br><span class="mut">Join hunts and teams, complete missions, earn rewards and build your portfolio.</span></span><span class="go">Get started</span></button>
-<button class="rc" onclick="A.pick('b')"><span class="ri" style="background:linear-gradient(135deg,#ffb51f,#3d1f14)">${ico('up',26)}</span><span><b style="font-size:20px">I’m a startup</b><br><span class="mut">Launch hunts, review work and track customers, campaigns and insights.</span></span><span class="go">Get started</span></button></div>
+<button class="rc" onclick="A.pick('b')"><span class="ri" style="background:linear-gradient(135deg,#ffb51f,#fe470a)">${ico('up',26)}</span><span><b style="font-size:20px">I’m a startup</b><br><span class="mut">Launch hunts, review work and track customers, campaigns and insights.</span></span><span class="go">Get started</span></button></div>
 <p class="small" style="margin-top:18px"><a href="#about">What is HYPE HUNT?</a> · <a href="#info">Project information</a> · No account needed for the demo.</p></div></div></section>`}
 
 /* ---------- project information (README inside the app) ---------- */
