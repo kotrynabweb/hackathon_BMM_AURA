@@ -104,6 +104,12 @@ textarea{min-height:96px;resize:vertical}
 .hc{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card);text-decoration:none}
 .hc .hct{position:relative;height:150px;display:grid;place-items:center}
 .hc .hct svg{height:130px;width:auto}
+.hc .hct{overflow:hidden}
+.hc .hct img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.hc:hover .hct img.ph{transform:scale(1.05)}
+.hc .tag,.hc .days{z-index:1}
+.art{overflow:hidden}
+.art img.ph{width:100%;height:100%;object-fit:cover;display:block}
 .hc .hcb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .hc .tag{position:absolute;left:14px;top:14px}
 .hc .days{position:absolute;right:14px;top:14px;background:var(--dk);color:#fff}
@@ -377,7 +383,10 @@ const dots=d=>`<span class="dots" aria-hidden="true">${[1,2,3].map(i=>`<i class=
 const DIFF=['Easy','Medium','Hard'];
 
 /* product drawings */
-const art=(h,s=120)=>{const c=h.col;const g={
+/* real product photos (LOOP Wear keeps its drawing) */
+const PHOTO={glow:['img/glow.webp','50% 45%'],brew:['img/brew.png','60% 50%'],pedal:['img/pedal.webp','45% 50%'],nook:['img/nook.webp','50% 50%'],moova:['img/moova.png','45% 60%'],wagly:['img/wagly.png','50% 75%'],sprout:['img/sprout.webp','50% 45%']};
+const art=(h,s=120)=>PHOTO[h.id]?`<img class="ph" src="${PHOTO[h.id][0]}" alt="${esc(h.brand)} product" style="object-position:${PHOTO[h.id][1]}" loading="lazy">`:art0(h,s);
+const art0=(h,s=120)=>{const c=h.col;const g={
 glow:`<ellipse cx="60" cy="108" rx="26" ry="5" fill="#0002"/><rect x="47" y="44" width="26" height="62" rx="7" fill="${c}"/><rect x="51" y="50" width="6" height="48" rx="3" fill="#fff" opacity=".45"/><rect x="49" y="14" width="22" height="34" rx="5" fill="#3d1f14"/><rect x="53" y="18" width="4" height="24" rx="2" fill="#fff" opacity=".25"/><circle cx="88" cy="34" r="5" fill="${c}" opacity=".6"/><circle cx="30" cy="54" r="3.5" fill="${c}" opacity=".5"/>`,
 brew:`<ellipse cx="60" cy="108" rx="28" ry="5" fill="#0002"/><path d="M44 40h32v58a8 8 0 0 1-8 8H52a8 8 0 0 1-8-8z" fill="${c}"/><rect x="52" y="18" width="16" height="24" rx="3" fill="#3d1f14"/><rect x="47" y="58" width="26" height="26" rx="4" fill="#fff" opacity=".88"/><path d="M53 71h14M53 77h9" stroke="${c}" stroke-width="3" stroke-linecap="round"/><rect x="48" y="46" width="5" height="52" rx="2.5" fill="#fff" opacity=".3"/>`,
 pedal:`<ellipse cx="60" cy="110" rx="34" ry="5" fill="#0002"/><circle cx="60" cy="62" r="40" fill="none" stroke="#3d1f14" stroke-width="9"/><circle cx="60" cy="62" r="40" fill="none" stroke="${c}" stroke-width="4"/>${[0,30,60,90,120,150].map(a=>`<path d="M60 62L${(60+36*Math.cos(a*Math.PI/180)).toFixed(1)} ${(62+36*Math.sin(a*Math.PI/180)).toFixed(1)}M60 62L${(60-36*Math.cos(a*Math.PI/180)).toFixed(1)} ${(62-36*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke="#3d1f14" stroke-width="1.6" opacity=".55"/>`).join('')}<circle cx="60" cy="62" r="9" fill="${c}"/><circle cx="60" cy="62" r="3.5" fill="#3d1f14"/>`,
