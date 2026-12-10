@@ -3,14 +3,14 @@
 Hackathon app · MNG304 Topic 10 · area: Entrepreneurial marketing and customer acquisition
 
 ## Who it is for
-Early-stage startups that need their first 100 customers, and students who want real marketing experience and rewards.
+Early-stage start-ups that need their first 100 customers, and young adults, adults or students who want to play a game to get rewards and help start-ups with promotion.
 
 ## The problem
-Startups fail because nobody does their marketing or listens to customers: 14% fail directly from poor or insufficient marketing, and another 14% because they ignore customers (O'Brien, 2018).
+Start-ups fail because they do marketing poorly or don't focus on marketing at all, and don't listen to customers. For example, 14% fail directly from poor or insufficient marketing, and another 14% because they ignore customers (O'Brien, 2018).
 
 ## What the app does
-- Main feature: Participants pick a hunt (a startup's goal, such as its first 100 customers), join a team of 5 and complete marketing missions for Skill XP, Impact Points, badges, rewards and a portfolio they can share on LinkedIn.
-- Second feature: Startups launch hunts, review and approve participants' work, and see campaign statistics, customer acquisition and customer insights in their own dashboard.
+- Main feature: A gamified marketing platform where users choose brands they like, complete marketing missions to help them gain customers, and earn rewards, points and real marketing experience.
+- Second feature: Pick whether you are a start-up or participant, pick a type of mission (word of mouth, content creation and more), collect points, exchange them to rewards (discounts, free passes, etc.)
 
 ## Live link
 https://kotrynabweb.github.io/hackathon_BMM_AURA/
@@ -19,6 +19,5 @@ https://kotrynabweb.github.io/hackathon_BMM_AURA/
 HTML, CSS and JavaScript in a single `index.html` file (no frameworks, no backend, no paid APIs). Hand-drawn SVG charts and illustrations, Outfit font from Google Fonts, progress saved in the browser with `localStorage`. Hosted on GitHub Pages. Built with Claude.
 
 ## Team
-Builder · Product lead · Researcher · Tester and video lead (first names only)
-
+Builder - Kotryna · Product lead - Teja · Researcher - Laura · Tester and video lead - Mykhailo · GitHub and coordinator - Linas · UI/UX design - Mija.
 All data in this app is invented example data.
