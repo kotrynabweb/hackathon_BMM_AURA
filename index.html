@@ -272,6 +272,29 @@ body{background:radial-gradient(70vw 45vw at 0% 0%,#ffe4b3cc,transparent 60%),ra
 .rc:hover{border-color:#fe470a}
 .arch{background:linear-gradient(180deg,#fff,#fff8ec)}
 .funnel .fb{background:var(--c)}
+/* calendar */
+.calhd{display:flex;align-items:center;gap:8px}
+.cbtn{width:42px;height:42px;border-radius:50%;border:0;background:#fff1d6;color:var(--ink);cursor:pointer;display:grid;place-items:center;font:600 22px/1 Outfit,sans-serif}
+.cbtn:hover{background:#ffe4b3}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
+.dbtn{border:0;background:#fff8ec;border-radius:20px;padding:9px 0 7px;display:grid;justify-items:center;align-content:center;gap:2px;cursor:pointer;font-family:Outfit,sans-serif;color:var(--ink);min-height:74px;transition:transform .15s}
+.dbtn:hover{transform:translateY(-2px);background:#fff1d6}
+.dbtn span{font-size:12px;color:var(--mut)}
+.dbtn b{font-size:19px;line-height:1.1}
+.dbtn.today{box-shadow:inset 0 0 0 2px #fe470a}
+.dbtn.sel{background:linear-gradient(160deg,#ffb51f,#fe470a);color:#fff;box-shadow:0 10px 20px -12px #fe470a}
+.dbtn.sel span{color:#fff1d6}
+.cd{display:flex;gap:3px;height:6px}
+.cd i{width:6px;height:6px;border-radius:50%}
+.dbtn.sel .cd i{box-shadow:0 0 0 1.5px #fff}
+.mgrid .dbtn{min-height:50px;border-radius:14px;padding:6px 0 5px}
+.mgrid .dbtn b{font-size:16px}
+.mh{text-align:center;font-size:12px;font-weight:600;color:var(--mut)}
+.calist{display:grid;gap:8px}
+.calist a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-radius:18px;background:#fff8ec;text-decoration:none;border-left:5px solid var(--c)}
+.calist a:hover{background:#fff1d6}
+.mc{cursor:pointer}
+@media(max-width:420px){.wk{gap:4px}.dbtn{min-height:64px;border-radius:16px}.dbtn b{font-size:17px}.mgrid .dbtn{min-height:42px}.cbtn{width:40px;height:40px}}
 footer{background:transparent;color:var(--mut);padding-bottom:28px}
 footer a{color:var(--ink)}
 @media(max-width:760px){.tabbar{display:flex;position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:60;background:var(--blue);border-radius:26px;padding:8px;justify-content:space-around;box-shadow:0 18px 36px -16px #3d1f14}
@@ -432,7 +455,7 @@ const catOf=id=>CATS.find(c=>c.id===id)||CATS[0];
 const MUL=[.6,1,1.5],TIME=['20–40 min','1–2 h','3–5 h'],MINS=[30,90,240];
 const MISSIONS=[];
 {let id=1;CATS.forEach((c,ci)=>c.items.forEach((s,i)=>{const [t,d]=s.split('|');const dd=+d;const h=i===0?HUNTS[0]:HUNTS[1+(ci+i)%(HUNTS.length-1)];
- MISSIONS.push({id:id++,cat:c.id,t,d:dd,hunt:h.id,xp:Math.round(c.xp*MUL[dd-1]/10)*10,ip:c.id==='acq'?300:Math.round(c.ip*MUL[dd-1]/10)*10,time:TIME[dd-1],mins:MINS[dd-1],due:Math.max(3,h.due-(i%5)*3),sub:c.sub,
+ MISSIONS.push({id:id++,cat:c.id,t,d:dd,hunt:h.id,xp:Math.round(c.xp*MUL[dd-1]/10)*10,ip:c.id==='acq'?300:Math.round(c.ip*MUL[dd-1]/10)*10,time:TIME[dd-1],mins:MINS[dd-1],due:1+((ci*7+i*5+HUNTS.indexOf(h)*3)%Math.max(4,h.due-1)),sub:c.sub,
  desc:`${t} for ${h.brand}'s ${h.product.toLowerCase()}.`,ins:c.ins})}))}
 MISSIONS.push({id:'price',cat:'exp',t:'Price-focused campaign',d:2,hunt:'glow',xp:200,ip:120,time:'1–2 h',mins:90,due:14,sub:'A/B results report',special:true,
  desc:'Write a new promotional message about affordability and compare it with the natural-ingredients message.',
@@ -477,13 +500,21 @@ const allM=()=>MISSIONS.concat(S.cm);
 const visM=()=>allM().filter(m=>!S.off.includes(String(m.id))&&(m.id!=='price'||S.exp>=2)).map(m=>S.mxp[m.id]?Object.assign({},m,{xp:S.mxp[m.id]}):m);
 const getM=id=>visM().find(m=>String(m.id)===String(id))||allM().find(m=>String(m.id)===String(id));
 const mid=t=>{const m=MISSIONS.find(x=>x.t===t)||{};const g=MISSIONS.filter(x=>x.hunt==='glow'&&x.cat===m.cat);return (g.find(x=>x.t===t)||g[0]||m).id};
+{const late=MISSIONS.find(m=>String(m.id)===String(mid('Share an approved Instagram post')));if(late)late.due=-2}
 if(!S.subs){S.subs=[
  {id:1,who:'Emilija',team:'t2',m:mid('Design an Instagram carousel'),st:'pending',likes:0,note:'5-slide carousel: three reasons your lips will thank you, with shade swatches.',fb:'',d:-1},
  {id:2,who:'Tomas',team:'t1',m:mid('Create an Instagram Reel'),st:'pending',likes:0,note:'Morning routine Reel, 22 seconds, gloss shown in natural light.',fb:'',d:-1},
  {id:3,who:'Greta',team:'t3',m:mid('Collect feedback from 5 potential customers'),st:'pending',likes:0,note:'5 interviews. 3 of 5 said price matters more than ingredients.',fb:'',d:-2},
  {id:4,who:'@me',team:'t1',m:mid('Create a Canva promotional poster'),st:'approved',likes:1,note:'A3 poster for the campus notice board with a QR code to the shop.',fb:'Clean and on brand. We are using it in our own story too!',d:-6},
  {id:5,who:'Lukas',team:'t2',m:mid('Create a product unboxing video'),st:'approved',likes:1,note:'Unboxing with a focus on the low-plastic packaging.',fb:'Great hook in the first second.',d:-8},
- {id:6,who:'Ugnė',team:'t4',m:mid('Organise a small product tasting or trial'),st:'pending',likes:0,note:'Swatch station at the student union, 34 visitors, 6 sign-ups.',fb:'',d:-3}];save()}
+ {id:6,who:'Ugnė',team:'t4',m:mid('Organise a small product tasting or trial'),st:'pending',likes:0,note:'Swatch station at the student union, 34 visitors, 6 sign-ups.',fb:'',d:-3}];
+ S.started=[String(mid('Share an approved Instagram post')),String(mid('Test two promotional messages'))];save()}
+/* mission status for the participant: upcoming, ongoing, in review, completed, overdue */
+const ST={up:['Upcoming','#ffb51f'],on:['Ongoing','#fe470a'],rev:['In review','#ff789f'],done:['Completed','#2fa36b'],late:['Overdue','#d7263d']};
+const mySub=m=>S.subs.find(x=>x.who==='@me'&&String(x.m)===String(m.id));
+const mStatus=m=>{const s=mySub(m);if(s)return s.st==='approved'?'done':'rev';if(m.due<0)return 'late';return S.started.includes(String(m.id))?'on':'up'};
+const stTag=k=>`<span class="chip" style="background:${ST[k][1]};color:${k==='up'?'#3d1f14':'#fff'}">${ST[k][0]}</span>`;
+const calM=()=>visM().filter(m=>S.joined.includes(m.hunt)||S.started.includes(String(m.id))||mySub(m));
 const who=n=>n==='@me'?S.name:n;
 
 /* ---------- shared components ---------- */
@@ -495,7 +526,8 @@ return `<a class="hc" href="#hunt-${h.id}"><div class="hct" style="background:co
 <div class="row small mut" style="gap:14px"><span class="row" style="gap:5px">${ico('flag',16)} ${mc} missions</span><span class="row" style="gap:5px">${ico('team',16)} ${tc} teams</span></div></div></a>`};
 
 const mcard=m=>{const c=catOf(m.cat),h=getH(m.hunt)||HUNTS[0];
-return `<article class="card mc" style="--c:${c.col}">${m.special?`<span class="chip" style="background:var(--sun);color:var(--dk);align-self:flex-start">${ico('star',15)} New opportunity unlocked</span>`:''}
+const k=mStatus(m);
+return `<article class="card mc" style="--c:${c.col}" onclick="A.openM(event,'${m.id}')">${k!=='up'?`<span style="align-self:flex-start">${stTag(k)}</span>`:''}${m.special?`<span class="chip" style="background:var(--sun);color:var(--dk);align-self:flex-start">${ico('star',15)} New opportunity unlocked</span>`:''}
 <div class="mhead"><span class="mic" style="background:${c.col}">${ico(c.id,22)}</span><div style="flex:1"><b class="small">${c.name}</b><div class="small mut">${dots(m.d)} ${DIFF[m.d-1]}</div></div><span class="xpill">${ico('bolt',14)} ${m.xp} XP</span></div>
 <h3>${esc(m.t)}</h3>
 <div class="mbrand">${logo(h,22)} ${esc(h.brand)}</div>
@@ -503,7 +535,7 @@ return `<article class="card mc" style="--c:${c.col}">${m.special?`<span class="
 <dl class="mst"><div><dt>Skill XP</dt><dd>${m.xp}</dd></div><div><dt>Impact</dt><dd>${ipLabel(m)}</dd></div><div><dt>Time</dt><dd>${m.time}</dd></div><div><dt>Deadline</dt><dd>${fd(m.due)}</dd></div></dl>
 <p class="small" style="margin:0"><b>Submit:</b> ${esc(m.sub)}</p>
 <details><summary>Instructions</summary><ol>${m.ins.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>
-<a class="btn hot" href="#mission-${m.id}">Start mission</a></article>`};
+${k==='on'||k==='late'&&S.started.includes(String(m.id))?`<a class="btn hot" href="#submit-${m.id}">Submit your work</a>`:k==='rev'||k==='done'?`<a class="btn ghost" href="#mission-${m.id}">View mission</a>`:`<a class="btn hot" href="#mission-${m.id}">Start mission</a>`}</article>`};
 
 const sec=(title,body,cls='')=>`<section class="band ${cls}"><div class="wrap">${title?`<h2>${title}</h2>`:''}${body}</div></section>`;
 
@@ -593,23 +625,39 @@ const lvlOf=xp=>({l:1+Math.floor(xp/500),in:xp%500});
 const PF=[{t:'Instagram carousel for BrewLab',cat:'design',brand:'BrewLab',xp:150,fb:'Our best performing post this month.',d:-40,likes:1},{t:'Customer survey for Pedal (24 answers)',cat:'research',brand:'Pedal',xp:80,fb:'This changed how we price our first service.',d:-26,likes:1}];
 const myWorks=()=>S.subs.filter(s=>s.who==='@me'&&s.st==='approved').map(s=>{const m=getM(s.m)||{t:'Mission',cat:'design',hunt:'glow',xp:0};return{t:m.t,cat:m.cat,brand:(getH(m.hunt)||HUNTS[0]).brand,xp:m.xp+(s.bonus||0),fb:s.fb,d:s.d,likes:s.likes,badge:s.badge}}).concat(PF);
 const stChip=st=>st==='approved'?`<span class="chip" style="background:var(--ok);color:#fff">${ico('check',14)} Approved</span>`:`<span class="chip" style="background:var(--sun);color:var(--dk)">${ico('clock',14)} Waiting for review</span>`;
+/* ---------- mission calendar ---------- */
+let CAL={sel:0,wk:0,mv:false,mo:0};
+const DOW=(TODAY.getDay()+6)%7;
+const offOf=d=>Math.round((d-TODAY)/864e5);
+const longD=n=>addD(n).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+const SORD={late:0,on:1,rev:2,up:3,done:4};
+function calCard(){const items=calM(),by={};items.forEach(m=>{(by[m.due]=by[m.due]||[]).push(m)});
+const dots=o=>{const ks=[...new Set((by[o]||[]).map(mStatus))].sort((a,b)=>SORD[a]-SORD[b]).slice(0,3);return `<span class="cd">${ks.map(k=>`<i style="background:${ST[k][1]}"></i>`).join('')}</span>`};
+const dayBtn=(o,top,bot,out)=>`<button class="dbtn ${o===CAL.sel?'sel':''} ${o===0?'today':''} ${out?'out':''}" onclick="A.cal('sel',${o})" aria-pressed="${o===CAL.sel}" aria-label="${longD(o)}${(by[o]||[]).length?', '+by[o].length+' missions':''}">${top?`<span>${top}</span>`:''}<b>${bot}</b>${dots(o)}</button>`;
+let title,grid;
+if(!CAL.mv){const s=-DOW+CAL.wk*7;title=addD(s+3).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ grid=`<div class="wk">${[...Array(7)].map((_,i)=>{const o=s+i,d=addD(o);return dayBtn(o,d.toLocaleDateString('en-GB',{weekday:'short'}),d.getDate())}).join('')}</div>`}
+else{const f=new Date(TODAY.getFullYear(),TODAY.getMonth()+CAL.mo,1),lead=(f.getDay()+6)%7,n=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();title=f.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ grid=`<div class="wk mgrid">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>`<span class="mh">${x}</span>`).join('')}${'<span></span>'.repeat(lead)}${[...Array(n)].map((_,i)=>dayBtn(offOf(new Date(f.getFullYear(),f.getMonth(),i+1)),'',i+1)).join('')}</div>`}
+const list=(by[CAL.sel]||[]).slice().sort((a,b)=>SORD[mStatus(a)]-SORD[mStatus(b)]);
+return `<div class="card cal"><div class="calhd"><h3 style="margin:0;flex:1">${title}</h3><button class="cbtn" onclick="A.cal('${CAL.mv?'mo':'wk'}',-1)" aria-label="Previous ${CAL.mv?'month':'week'}">‹</button><button class="cbtn" onclick="A.cal('${CAL.mv?'mo':'wk'}',1)" aria-label="Next ${CAL.mv?'month':'week'}">›</button></div>
+<div class="row" style="gap:8px;margin-top:10px"><div class="seg" role="group" aria-label="Calendar view"><button class="${CAL.mv?'':'on'}" onclick="A.cal('mv',0)">Week</button><button class="${CAL.mv?'on':''}" onclick="A.cal('mv',1)">Month</button></div><button class="btn sm ghost" onclick="A.cal('today')">Today</button></div>
+${grid}
+<div class="row small" style="gap:10px;margin:12px 0 4px">${Object.keys(ST).map(k=>`<span class="row" style="gap:5px"><i style="width:8px;height:8px;border-radius:50%;background:${ST[k][1]}"></i>${ST[k][0]}</span>`).join('')}</div>
+<h3 style="margin:14px 0 10px">${CAL.sel===0?'Today, ':''}${longD(CAL.sel)}</h3>
+<div class="calist">${list.map(m=>{const k=mStatus(m),h=getH(m.hunt)||HUNTS[0];return `<a href="#mission-${m.id}" style="--c:${ST[k][1]}"><span><b>${esc(m.t)}</b><br><span class="small mut">${esc(h.brand)} · ${k==='done'?'Completed':'Due '+fd(m.due)} · ${m.xp} XP</span></span>${stTag(k)}</a>`}).join('')||`<div class="empty" style="padding:20px">No missions scheduled for this day.</div>`}</div></div>`}
 let DT=90;
 function vPDash(){const L=lvlOf(S.xp),me=getT(S.team),mine=S.subs.filter(s=>s.who==='@me'),prog=S.started.filter(id=>!mine.some(s=>String(s.m)===String(id))).map(getM).filter(Boolean);
 const fit=visM().filter(m=>S.joined.includes(m.hunt)&&m.mins<=DT&&!mine.some(s=>String(s.m)===String(m.id))).sort((a,b)=>b.xp/b.mins-a.xp/a.mins).slice(0,3);
 const rank=me?allT().filter(t=>t.hunt===me.hunt).sort((a,b)=>tS(b).ip-tS(a).ip).findIndex(t=>t.id===me.id)+1:0;
 const wait=mine.filter(s=>s.st==='pending').length,fh=getH(me?me.hunt:S.joined[0])||HUNTS[0];
-const up=visM().filter(m=>S.joined.includes(m.hunt)&&!mine.some(s=>String(s.m)===String(m.id))).sort((a,b)=>a.due-b.due||b.xp-a.xp);
-const days=[...Array(7)].map((_,i)=>i),dueSet=new Set(up.map(m=>m.due));
-const tl=up.slice(0,4),hours=['9 AM','11 AM','2 PM','5 PM'];
 return `<section class="band"><div class="wrap g2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start">
 <div class="contour"><h1 style="margin:0">Hi ${esc(S.name)}</h1><p class="mut" style="margin:4px 0 18px">${prog.length} missions in progress · ${wait} waiting for review</p>
 <a class="inner" href="#hunt-${fh.id}"><b style="font-size:18px">${esc(fh.brand)}: ${esc(fh.title)}</b><div class="small" style="color:#fff1d6">${me?esc(me.name)+' · rank '+rank+' of '+allT().filter(t=>t.hunt===me.hunt).length:'Solo hunter'}</div><div class="row sp small" style="margin-top:10px"><span>${fh.due} days left</span><span>View</span></div></a>
 <div class="row sp" style="margin:22px 0 12px"><h3 style="margin:0;color:#fff">My progress</h3><span class="small" style="color:#fff1d6">Level ${L.l} · ${500-L.in} XP to go</span></div>
 <div class="tiles"><a class="tile" href="#portfolio" style="text-decoration:none"><b>${myWorks().length}</b><span>Done</span></a><div class="tile"><b>${prog.length}</b><span>In progress</span></div><div class="tile"><b>${S.joined.length}</b><span>Hunts joined</span></div><div class="tile"><b>${wait}</b><span>Waiting for review</span></div></div>
 <div class="row sp small" style="margin-top:16px;color:#fff1d6"><span>${nf(S.xp)} Skill XP</span><span>${nf(S.ip)} Impact</span><span>${S.badges.length} badges</span></div></div>
-<div class="card"><div class="row sp"><h3 style="margin:0">${TODAY.toLocaleDateString('en-GB',{month:'long'})}</h3><span class="small mut">Mission deadlines</span></div>
-<div class="dstrip" style="margin-top:12px">${days.map(i=>{const d=addD(i);return `<div class="dpill ${i===0?'on':''} ${dueSet.has(i)?'has':''}"><b>${d.getDate()}</b><span>${d.toLocaleDateString('en-GB',{weekday:'short'})}</span></div>`}).join('')}</div>
-<h3 style="margin:14px 0 12px">Ongoing</h3><div class="tl">${tl.map((m,i)=>`${i===1?`<div class="now">Now</div>`:''}<span class="t">${hours[i]}</span><a class="ev" href="#mission-${m.id}"><b>${esc(m.t)}</b><small>${esc((getH(m.hunt)||HUNTS[0]).brand)} · due ${fd(m.due)} · ${m.xp} XP</small></a>`).join('')||'<span></span><div class="empty">Join a hunt to see missions here.</div>'}</div></div></div></section>
+${calCard()}</div></section>
 ${S.exp>=2&&!mine.some(s=>s.m==='price')?`<section class="band" style="padding-block:0 8px"><div class="wrap unlock row sp"><div><div class="disp" style="font-size:20px">New opportunity unlocked: price-focused campaign</div><span>Customer feedback showed price matters more than ingredients.</span></div><a class="btn" style="background:var(--dk);color:#fff;border-color:var(--dk)" href="#mission-price">Open mission</a></div></section>`:''}
 <section class="band"><div class="wrap g2" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)"><div>
 <div class="row sp"><h2 style="margin:0">Missions that fit your time</h2><div class="seg" role="group" aria-label="Time I can give">${[[30,'30 min'],[90,'2 hours'],[240,'An afternoon']].map(([v,l])=>`<button class="${DT===v?'on':''}" onclick="A.dt(${v})">${l}</button>`).join('')}</div></div>
@@ -633,7 +681,7 @@ return sec('Mission marketplace',`<p class="mut">Pick work that matches your ski
 function vMission(id){const m=getM(id);if(!m)return sec('Mission not found','<a class="btn" href="#missions">Back to missions</a>');
 if(m.id==='price'&&S.exp<2)return sec('This mission is still locked',`<div class="empty">${ico('lock',28)}<br>Finish the experiment in the GLOW hunt to unlock it.<br><br><a class="btn hot" href="#hunt-glow">Go to the experiment lab</a></div>`);
 const c=catOf(m.cat),h=getH(m.hunt),sub=S.subs.find(s=>s.who==='@me'&&String(s.m)===String(m.id)),started=S.started.includes(String(m.id));
-return `<section class="band" style="background:color-mix(in srgb,${c.col} 16%,var(--bg))"><div class="wrap"><a class="small" href="#hunt-${h.id}">${esc(h.brand)}: ${esc(h.title)}</a><div class="row" style="margin:12px 0"><span class="chip" style="--c:${c.col}">${ico(c.id,16)} ${c.name}</span><span class="chip">${dots(m.d)} ${DIFF[m.d-1]}</span>${m.special?`<span class="chip" style="background:var(--sun);color:var(--dk)">New opportunity</span>`:''}</div>
+return `<section class="band" style="background:color-mix(in srgb,${c.col} 16%,var(--bg))"><div class="wrap"><a class="small" href="#hunt-${h.id}">${esc(h.brand)}: ${esc(h.title)}</a><div class="row" style="margin:12px 0">${stTag(mStatus(m))}<span class="chip" style="--c:${c.col}">${ico(c.id,16)} ${c.name}</span><span class="chip">${dots(m.d)} ${DIFF[m.d-1]}</span>${m.special?`<span class="chip" style="background:var(--sun);color:var(--dk)">New opportunity</span>`:''}</div>
 <h1>${esc(m.t)}</h1><p style="font-size:18px;max-width:40em">${esc(m.desc)}</p>
 <div class="kpis" style="max-width:760px"><div class="kpi"><div class="l">Skill XP</div><div class="v num">${m.xp}</div></div><div class="kpi"><div class="l">Impact Points</div><div class="v num" style="font-size:${m.cat==='acq'?'20px':'28px'}">${ipLabel(m)}</div></div><div class="kpi"><div class="l">Time</div><div class="v" style="font-size:22px">${m.time}</div></div><div class="kpi"><div class="l">Deadline</div><div class="v" style="font-size:22px">${fd(m.due)}</div></div></div></div></section>
 <section class="band"><div class="wrap g2"><div><h2>Instructions</h2><ol style="padding-left:22px;display:grid;gap:8px;font-size:17px">${m.ins.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
@@ -829,6 +877,12 @@ const dlg=html=>{$('#dlgRoot').innerHTML=`<div class="dlg" onclick="if(event.tar
 const A=window.A={
  close(){$('#dlgRoot').innerHTML=''},
  reset(){try{localStorage.removeItem(K)}catch(e){}S=DEF();S.subs=null;location.hash='#home';location.reload()},
+ cal(k,v){if(k==='sel'){CAL.sel=v;CAL.wk=Math.floor((v+DOW)/7);if(CAL.mv){const d=addD(v);CAL.mo=(d.getFullYear()-TODAY.getFullYear())*12+d.getMonth()-TODAY.getMonth()}}
+  else if(k==='wk'){CAL.wk+=v;CAL.sel=-DOW+CAL.wk*7+(CAL.wk===0?DOW:0)}
+  else if(k==='mo'){CAL.mo+=v;CAL.sel=CAL.mo===0?0:offOf(new Date(TODAY.getFullYear(),TODAY.getMonth()+CAL.mo,1));CAL.wk=Math.floor((CAL.sel+DOW)/7)}
+  else if(k==='mv'){CAL.mv=!!v;const d=addD(CAL.sel);CAL.mo=(d.getFullYear()-TODAY.getFullYear())*12+d.getMonth()-TODAY.getMonth()}
+  else if(k==='today'){CAL.sel=0;CAL.wk=0;CAL.mo=0}rr()},
+ openM(e,id){if(e.target.closest('a,button,summary,details,input,select'))return;location.hash='#mission-'+id},
  pick(r){S.role=r;save();location.hash=r==='p'?'#dash':'#b-dash';toast(r==='p'?`Welcome, ${S.name}! Let’s hunt.`:'Welcome back, GLOW Cosmetics.')},
  logout(){S.role=null;save();if(location.hash==='#home'||!location.hash)route();else location.hash='#home';toast('Choose how you want to use HYPE HUNT.')},
  exf(t){EXF=t;rr()},
