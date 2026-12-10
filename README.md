@@ -6,7 +6,7 @@ Hackathon app · MNG304 Topic 10 · area: Entrepreneurial marketing and customer
 Early-stage startups that need their first 100 customers, and students who want real marketing experience and rewards.
 
 ## The problem
-Startups can't afford paid ads to win their first customers, while students lack real marketing work to show employers. _Add one fact or quote from your research here._
+Startups fail because nobody does their marketing or listens to customers: 14% fail directly from poor or insufficient marketing, and another 14% because they ignore customers (O'Brien, 2018).
 
 ## What the app does
 - Main feature: Participants pick a hunt (a startup's goal, such as its first 100 customers), join a team of 5 and complete marketing missions for Skill XP, Impact Points, badges, rewards and a portfolio they can share on LinkedIn.
@@ -16,7 +16,7 @@ Startups can't afford paid ads to win their first customers, while students lack
 https://kotrynabweb.github.io/hackathon_BMM_AURA/
 
 ## Built with
-HTML, CSS and JavaScript in a single `index.html` file (no frameworks, no backend). Data is saved in the browser with `localStorage`. Hosted on GitHub Pages. Built with Claude.
+HTML, CSS and JavaScript in a single `index.html` file (no frameworks, no backend, no paid APIs). Hand-drawn SVG charts and illustrations, Outfit font from Google Fonts, progress saved in the browser with `localStorage`. Hosted on GitHub Pages. Built with Claude.
 
 ## Team
 Builder · Product lead · Researcher · Tester and video lead (first names only)

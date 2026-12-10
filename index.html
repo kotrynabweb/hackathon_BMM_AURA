@@ -297,7 +297,7 @@ body.app{padding-bottom:96px}
 <footer class="band">
   <div class="wrap row sp small">
     <span>HYPE HUNT · Team AURA · MNG304 Topic 10. All data in this app is invented example data.</span>
-    <span class="row"><a href="#about">About</a><span>hello@hypehunt.example</span><button class="btn sm ghost" onclick="A.reset()">Reset demo data</button></span>
+    <span class="row"><a href="#info">Project info</a><a href="#about">About</a><span>hello@hypehunt.example</span><button class="btn sm ghost" onclick="A.reset()">Reset demo data</button></span>
   </div>
 </footer>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -522,7 +522,29 @@ function vWelcome(){return `<section class="band"><div class="wrap wel">
 <div style="display:grid;gap:14px;margin-top:22px">
 <button class="rc" onclick="A.pick('p')"><span class="ri" style="background:linear-gradient(135deg,#ff789f,#fe470a)">${ico('flag',26)}</span><span><b style="font-size:20px">I’m a participant</b><br><span class="mut">Join hunts and teams, complete missions, earn rewards and build your portfolio.</span></span><span class="go">Get started</span></button>
 <button class="rc" onclick="A.pick('b')"><span class="ri" style="background:linear-gradient(135deg,#ffb51f,#3d1f14)">${ico('up',26)}</span><span><b style="font-size:20px">I’m a startup</b><br><span class="mut">Launch hunts, review work and track customers, campaigns and insights.</span></span><span class="go">Get started</span></button></div>
-<p class="small" style="margin-top:18px"><a href="#about">What is HYPE HUNT?</a> · No account needed for the demo.</p></div></div></section>`}
+<p class="small" style="margin-top:18px"><a href="#about">What is HYPE HUNT?</a> · <a href="#info">Project information</a> · No account needed for the demo.</p></div></div></section>`}
+
+/* ---------- project information (README inside the app) ---------- */
+/* Team first names: fill these in, e.g. ['Builder','Ema'] */
+const TEAM_ROLES=[['Builder',''],['Product Lead',''],['Researcher',''],['Tester and Video Lead','']];
+const LIVE='https://kotrynabweb.github.io/hackathon_BMM_AURA/';
+function vInfo(){const blk=(t,b)=>`<div class="card"><h3>${t}</h3>${b}</div>`;
+return `<section class="band"><div class="wrap">
+<div class="contour"><span class="mut small">Project information</span><h1 style="font-size:clamp(36px,5vw,58px);margin:6px 0 4px">HYPE HUNT</h1><p style="font-size:18px;margin:0 0 4px">Turn marketing into a game.</p><p class="mut" style="margin:0 0 20px">Team AURA · MNG304 Topic 10 hackathon · Area: entrepreneurial marketing and customer acquisition</p>
+<div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(10em,1fr))"><div class="tile"><b>14%</b><span>of startups fail because of poor or too little marketing</span></div><div class="tile"><b>14%</b><span>more fail because they ignore their customers</span></div><div class="tile"><b>0 of 20</b><span>startup meetings had an experienced marketing person</span></div><div class="tile"><b>0 of 15</b><span>startups struggling with market fit had someone driving market development</span></div></div>
+<p class="small" style="margin:14px 0 0;color:#fff1d6">Source: O’Brien (2018), startup post-mortem data and failure analyses.</p></div>
+<div class="unlock" style="margin-top:20px;display:flex;gap:12px;align-items:center">${ico('flag',24)}<b>All data in this app is invented example data. Brands, people, teams, numbers and quotes are fictional.</b></div>
+<div class="g2" style="margin-top:20px">
+${blk('Who it is for',`<p style="margin:0"><b>Startups</b> that need their first 100 customers but can’t afford paid advertising, and <b>students and young people</b> who want real marketing experience, rewards and a portfolio to show employers.</p>`)}
+${blk('The problem',`<p>Startups rarely fail for technical reasons. They fail because nobody does their marketing or listens to customers. 14% fail directly from poor or insufficient marketing and another 14% because they ignore customers (O’Brien, 2018).</p><p style="margin:0">Most of the 20 common failure reasons, such as no market need, ignoring customers, a mistimed launch, no user focus and pricing, are market and marketing problems. Yet in 20 startup meetings no one was dedicated to marketing (O’Brien, 2018).</p>`)}
+${blk('Main feature: missions for participants',`<p style="margin:0">Participants pick a hunt (a startup’s goal, such as its first 100 customers), join a team of about five and complete marketing missions in 8 categories: content, design, social media, word of mouth, customer acquisition, experiments, customer research and offline activities. They earn Skill XP, Impact Points, badges and discounts, and build a portfolio with certificates they can share on LinkedIn.</p>`)}
+${blk('Second feature: results for startups',`<p style="margin:0">Startups launch hunts with a guided value-proposition setup, manage missions and review work (like, approve, bonus XP, badges, feedback). Their own dashboard shows verified customers, conversion, a funnel, team comparison and customer insights. Feedback from experiments can unlock new missions, so teams learn and adapt.</p>`)}
+${blk('How it answers the problem',`<ul style="margin:0;padding-left:20px;display:grid;gap:6px"><li><b>No one doing marketing</b> → teams of young marketers take on real missions.</li><li><b>Ignoring customers</b> → customer research missions and an Insights page for startups.</li><li><b>No one driving market development</b> → each hunt has one clear goal, tracked in verified customers only.</li></ul>`)}
+${blk('Live link',`<p><a href="${LIVE}" target="_blank" rel="noopener" style="word-break:break-all;font-weight:600">${LIVE}</a></p><p class="note" style="margin:0">Hosted on GitHub Pages from the team’s repository.</p>`)}
+${blk('Built with',`<ul style="margin:0;padding-left:20px;display:grid;gap:4px"><li>HTML, CSS and JavaScript in one <code>index.html</code> file</li><li>No frameworks, no backend and no paid APIs</li><li>Hand-drawn SVG charts, icons and illustrations</li><li>Browser <code>localStorage</code> to save progress on this device</li><li>Outfit font from Google Fonts</li><li>GitHub Pages hosting · built with Claude</li></ul>`)}
+${blk('Team AURA',`<div style="display:grid;gap:10px">${TEAM_ROLES.map(([r,n],i)=>`<div class="row" style="gap:12px;flex-wrap:nowrap"><span class="mic" style="width:40px;height:40px;border-radius:13px;background:${['#fe470a','#ff789f','#ffb51f','#ff9a5c'][i]}">${ico(['bolt','flag','research','content'][i],20)}</span><div><b>${esc(r)}</b><div class="small ${n?'':'mut'}">${n?esc(n):'First name to be added'}</div></div></div>`).join('')}</div>`)}
+</div><p class="note" style="margin-top:18px">All data in this app is invented example data.</p>
+<p class="row" style="margin-top:8px"><a class="btn hot" href="#home">${S.role?'Back to the app':'Try the app'}</a><a class="btn ghost" href="#about">About HYPE HUNT</a></p></div></section>`}
 
 function vAbout(){return `${sec('About HYPE HUNT',`<div class="g2"><div><p style="font-size:19px">HYPE HUNT connects startups that need their first customers with young people who want real marketing experience. Startups launch hunts; participants complete missions in teams; everyone can see what actually worked.</p>
 <p>Most startups cannot afford paid advertising, and most students graduate without marketing work they can show. HYPE HUNT turns that gap into a game with real stakes: real products, real feedback and verified customers.</p></div>
@@ -768,9 +790,9 @@ ${st>=3?`<div style="margin-top:12px">${[['Natural ingredients message',2,'#ff9a
 <h2 style="margin-top:32px">Customer voices</h2><div class="grid">${VOICES.map(v=>`<div class="card"><span class="chip">${v[0]}</span><p style="margin:10px 0 6px;font-size:17px">${v[1]}</p><span class="small mut">${v[2]}</span></div>`).join('')}</div>`)}
 
 /* ---------- router + header ---------- */
-const R={home:vWelcome,about:vAbout,explore:vExplore,startups:vStartups,dash:vPDash,missions:vMarket,team:vTeam,teams:vTeams,leaderboard:vBoard,rewards:vRewards,portfolio:vPortfolio,'b-dash':vBDash,'b-new':vBNew,'b-missions':vBMissions,'b-review':vBReview,'b-teams':vBTeams,'b-stats':vBStats,'b-insights':vBInsights};
-const PN=[['dash','Home'],['explore','Hunts'],['missions','Missions'],['team','Team'],['leaderboard','Leaderboard'],['rewards','Rewards'],['portfolio','Profile']];
-const BN=[['b-dash','Dashboard'],['b-new','New hunt'],['b-missions','Missions'],['b-review','Review'],['b-teams','Teams'],['b-stats','Analytics'],['b-insights','Insights']];
+const R={home:vWelcome,about:vAbout,info:vInfo,explore:vExplore,startups:vStartups,dash:vPDash,missions:vMarket,team:vTeam,teams:vTeams,leaderboard:vBoard,rewards:vRewards,portfolio:vPortfolio,'b-dash':vBDash,'b-new':vBNew,'b-missions':vBMissions,'b-review':vBReview,'b-teams':vBTeams,'b-stats':vBStats,'b-insights':vBInsights};
+const PN=[['dash','Home'],['explore','Hunts'],['missions','Missions'],['team','Team'],['leaderboard','Leaderboard'],['rewards','Rewards'],['portfolio','Profile'],['info','Project info']];
+const BN=[['b-dash','Dashboard'],['b-new','New hunt'],['b-missions','Missions'],['b-review','Review'],['b-teams','Teams'],['b-stats','Analytics'],['b-insights','Insights'],['info','Project info']];
 const PT=[['dash','Home','home'],['explore','Hunts','flag'],['missions','Missions','bolt'],['team','Team','team'],['portfolio','Profile','user']];
 const BT=[['b-dash','Home','home'],['b-review','Review','check'],['b-stats','Analytics','up'],['b-insights','Insights','research'],['b-new','New hunt','star']];
 const PONLY=['explore','startups','missions','team','teams','leaderboard','rewards','portfolio','dash'];
@@ -787,7 +809,7 @@ function route(){let h=decodeURIComponent(location.hash.slice(1))||'home';
 let html;OBS.forEach(o=>o.disconnect());OBS=[];AFTER.length=0;
 if(h==='home'&&S.role){h=S.role==='p'?'dash':'b-dash';history.replaceState(null,'','#'+h)}
 const isB=h.startsWith('b-'),isP=PONLY.includes(h)||h.startsWith('mission-')||h.startsWith('submit-');
-if(!S.role&&h!=='about'&&!h.startsWith('hunt-'))html=vWelcome(),h='home';
+if(!S.role&&h!=='about'&&h!=='info'&&!h.startsWith('hunt-'))html=vWelcome(),h='home';
 else if(isB&&S.role!=='b')html=lockPage('startup','b');
 else if(isP&&S.role!=='p')html=lockPage('participant','p');
 else if(h.startsWith('hunt-'))html=vHunt(h.slice(5));
