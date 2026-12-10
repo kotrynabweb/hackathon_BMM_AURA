@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HYPE HUNT">
 <title>HYPE HUNT</title>
 <meta name="claude:search" content="HYPE HUNT is a gamified marketing app where you first choose to enter as a Participant or a Startup. Participants discover hunts, join teams, complete missions, earn rewards and build a portfolio; startups launch hunts, review work and see campaign statistics and customer insights. Soft pink mobile-app design with berry cards, rounded tiles and geometric illustrations, like a task-manager app.">
 <meta name="theme-color" content="#fff8ec">
@@ -283,6 +286,20 @@ body{background:radial-gradient(70vw 45vw at 0% 0%,#ffe4b3cc,transparent 60%),ra
 .rc:hover{border-color:#fe470a}
 .arch{background:linear-gradient(180deg,#fff,#fff8ec)}
 .funnel .fb{background:var(--c)}
+/* cross-device: touch, Safari prefixes and fallbacks for older iPhones */
+a,button,summary,label,select,[onclick]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{-webkit-appearance:none;appearance:none}
+.top{-webkit-backdrop-filter:blur(10px)}
+.wel{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px)}
+img,svg{max-width:100%}
+#app{overflow-wrap:break-word;word-wrap:break-word}
+@supports not (color:color-mix(in srgb,red 50%,blue)){
+ .bar{background:#3d1f141f}input,select,textarea{border-color:#ffd28a}.top{background:#fff8ecf2}
+ .dots i{background:#3d1f1433}.lab{border-color:#e2a031;background:#fff3dc}.btn.ghost{border-color:#3d1f1459}
+ .mc::before{background:linear-gradient(160deg,#fff1d6,#fff0 90%)}}
+.btn{max-width:100%}
+@media(max-width:420px){.btn{white-space:normal;text-align:center;height:auto;padding-top:8px;padding-bottom:8px}}
+@media(hover:none){.hc:hover,.mc:hover,.dbtn:hover{transform:none}}
 /* calendar */
 .calhd{display:flex;align-items:center;gap:8px}
 .cbtn{width:42px;height:42px;border-radius:50%;border:0;background:#fff1d6;color:var(--ink);cursor:pointer;display:grid;place-items:center;font:600 22px/1 Outfit,sans-serif}
@@ -340,9 +357,19 @@ body.app{padding-bottom:96px}
 {
 /* ---------- state ---------- */
 const K='hypehunt-v1';
-const DEF=()=>({role:null,name:'Rūta',team:'t1',xp:1240,ip:1800,cust:5,badges:['Creative Designer','UGC Creator','First 10 Customers'],joined:['glow'],started:[],exp:0,subs:null,off:[],cm:[],ch:[],ct:[],tb:{},hb:{},mxp:{}});
+const DEF=()=>({v:2,role:null,name:'You',team:'t1',xp:1240,ip:1800,cust:5,badges:['Creative Designer','UGC Creator','First 10 Customers'],joined:['glow'],started:[],exp:0,subs:null,off:[],cm:[],ch:[],ct:[],tb:{},hb:{},mxp:{}});
 let S;
 try{S=Object.assign(DEF(),JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){S=DEF()}
+/* repair progress saved by older versions or damaged on the device, so every page can render */
+(()=>{const d=DEF(),arr=['badges','joined','started','off','cm','ch','ct'],obj=['tb','hb','mxp'];
+ if(!S||typeof S!=='object'){S=d;return}
+ arr.forEach(k=>{if(!Array.isArray(S[k]))S[k]=d[k]});obj.forEach(k=>{if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]=d[k]});
+ ['xp','ip','cust','exp'].forEach(k=>{if(typeof S[k]!=='number'||!isFinite(S[k]))S[k]=d[k]});
+ if(S.subs!==null&&!Array.isArray(S.subs))S.subs=null;
+ if(Array.isArray(S.subs))S.subs=S.subs.filter(x=>x&&typeof x==='object');
+ if(S.role!=='p'&&S.role!=='b')S.role=null;
+ if(typeof S.name!=='string'||!S.name.trim()||S.name==='Rūta')S.name='You';
+ S.started=S.started.map(String);S.v=2})();
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 
 /* ---------- helpers ---------- */
@@ -351,6 +378,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const TODAY=new Date();TODAY.setHours(0,0,0,0);
 const addD=n=>{const d=new Date(TODAY);d.setDate(d.getDate()+n);return d};
 const fd=n=>addD(n).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+/* mix a brand colour into the background in JS (CSS color-mix needs iOS 16.2+) */
+const mixc=(hex,p,base)=>{const b=base==='card'?'#ffffff':'#fff8ec',h=x=>{x=String(x).replace('#','');if(x.length===3)x=x.replace(/./g,'$&$&');const n=parseInt(x.slice(0,6),16);return isNaN(n)?[255,248,236]:[n>>16&255,n>>8&255,n&255]};const A1=h(hex),B1=h(b),t=p/100;return 'rgb('+A1.map((v,i)=>Math.round(v*t+B1[i]*(1-t))).join(',')+')'};
 const nf=n=>Math.round(n).toLocaleString('en-GB');
 const pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0;
 const AFTER=[];let OBS=[];
@@ -533,7 +562,7 @@ const who=n=>n==='@me'?S.name:n;
 
 /* ---------- shared components ---------- */
 const huntCard=h=>{const g=hGot(h),tc=allT().filter(t=>t.hunt===h.id).length,mc=visM().filter(m=>m.hunt===h.id).length;
-return `<a class="hc" href="#hunt-${h.id}"><div class="hct" style="background:color-mix(in srgb,${h.col} 22%,var(--card))"><span class="chip tag">${esc(h.tag)}</span><span class="chip days">${h.due} days left</span>${art(h,130)}</div>
+return `<a class="hc" href="#hunt-${h.id}"><div class="hct" style="background:${mixc(h.col,22,'card')}"><span class="chip tag">${esc(h.tag)}</span><span class="chip days">${h.due} days left</span>${art(h,130)}</div>
 <div class="hcb"><div class="row" style="gap:10px">${logo(h,32)}<div><b>${esc(h.brand)}</b><div class="small mut">${esc(h.product)}</div></div></div>
 <h3 style="margin:0">${esc(h.title)}</h3>
 <div><div class="row sp small"><span><b class="num">${g}</b> of ${h.goal} customers</span><span class="mut num">${h.goal-g} to go</span></div><div class="bar" style="margin-top:6px"><i style="width:${pct(g,h.goal)}%;--c:${h.col}"></i></div></div>
@@ -614,11 +643,11 @@ function vStartups(){return sec('Startup profiles',`<p class="mut">The startups 
 /* ---------- hunt detail (public + participant) ---------- */
 function vHunt(id){const h=getH(id);if(!h)return sec('Hunt not found','<a class="btn" href="#explore">Back to hunts</a>');
 const g=hGot(h),ts=allT().filter(t=>t.hunt===h.id).sort((a,b)=>tS(b).ip-tS(a).ip),ms=visM().filter(m=>m.hunt===h.id),joined=S.joined.includes(h.id);
-return `<section class="band hh" style="background:color-mix(in srgb,${h.col} 18%,var(--bg))"><div class="wrap"><div>
+return `<section class="band hh" style="background:${mixc(h.col,18,'bg')}"><div class="wrap"><div>
 <div class="row" style="margin-bottom:10px">${logo(h,44)}<div><b>${esc(h.brand)}</b><div class="small mut">${esc(h.tag)} · ${esc(h.product)}</div></div></div>
 <h1>${esc(h.brand.split(' ')[0].toUpperCase())}: ${esc(h.title)}</h1><p style="font-size:18px;max-width:38em">${esc(h.pitch)}</p>
 <div class="row">${S.role==='b'?`<span class="chip">Preview: this is what participants see</span><a class="btn" href="#b-dash">Back to dashboard</a>`:joined?`<span class="chip" style="background:var(--ok);color:#fff">${ico('check',15)} You joined this hunt</span><a class="btn" href="#missions">Find a mission</a><a class="btn ghost" href="#teams">Team up</a>`:`<button class="btn hot" onclick="A.joinHunt('${h.id}')">Join this hunt</button><a class="btn ghost" href="#teams">Team up</a>`}</div></div>
-<div class="art" style="background:color-mix(in srgb,${h.col} 30%,var(--bg))">${art(h,150)}</div></div></section>
+<div class="art" style="background:${mixc(h.col,30,'bg')}">${art(h,150)}</div></div></section>
 <section class="band"><div class="wrap"><div class="g2" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
 <div class="facts"><div><b>Product</b>${esc(h.product)} · ${esc(h.price)}</div><div><b>Goal</b>${h.goal} verified customers</div><div><b>Target customer</b>${esc(h.target)}</div><div><b>Deadline</b>${fd(h.due)} · ${h.due} days left</div><div style="grid-column:1/-1"><b>Rewards</b>${h.rewards.map(r=>`<span class="row" style="gap:6px">${ico('gift',16)} ${esc(r)}</span>`).join('')}</div></div>
 <div class="contour" style="align-self:start"><span class="mut small">Hunt goal</span><div class="disp" style="font-size:44px;margin:4px 0">${g}<span style="font-size:22px;opacity:.75"> / ${h.goal}</span></div><p style="margin:0 0 10px">customers found so far. Every verified purchase you bring moves the bar.</p><div class="bar" style="height:14px;background:#ffffff33"><i style="width:${pct(g,h.goal)}%;--c:#fff"></i></div><p class="mut small" style="margin:10px 0 0">${h.due} days left · ${ts.length} teams racing</p></div></div></div></section>
@@ -666,7 +695,7 @@ const fit=visM().filter(m=>S.joined.includes(m.hunt)&&m.mins<=DT&&!mine.some(s=>
 const rank=me?allT().filter(t=>t.hunt===me.hunt).sort((a,b)=>tS(b).ip-tS(a).ip).findIndex(t=>t.id===me.id)+1:0;
 const wait=mine.filter(s=>s.st==='pending').length,fh=getH(me?me.hunt:S.joined[0])||HUNTS[0];
 return `<section class="band"><div class="wrap g2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start">
-<div class="contour"><h1 style="margin:0">Hi ${esc(S.name)}</h1><p class="mut" style="margin:4px 0 18px">${prog.length} missions in progress · ${wait} waiting for review</p>
+<div class="contour"><h1 style="margin:0">Welcome!</h1><p class="mut" style="margin:4px 0 18px">${prog.length} missions in progress · ${wait} waiting for review</p>
 <a class="inner" href="#hunt-${fh.id}"><b style="font-size:18px">${esc(fh.brand)}: ${esc(fh.title)}</b><div class="small" style="color:#fff1d6">${me?esc(me.name)+' · rank '+rank+' of '+allT().filter(t=>t.hunt===me.hunt).length:'Solo hunter'}</div><div class="row sp small" style="margin-top:10px"><span>${fh.due} days left</span><span>View</span></div></a>
 <div class="row sp" style="margin:22px 0 12px"><h3 style="margin:0;color:#fff">My progress</h3><span class="small" style="color:#fff1d6">Level ${L.l} · ${500-L.in} XP to go</span></div>
 <div class="tiles"><a class="tile" href="#portfolio" style="text-decoration:none"><b>${myWorks().length}</b><span>Done</span></a><div class="tile"><b>${prog.length}</b><span>In progress</span></div><div class="tile"><b>${S.joined.length}</b><span>Hunts joined</span></div><div class="tile"><b>${wait}</b><span>Waiting for review</span></div></div>
@@ -695,7 +724,7 @@ return sec('Mission marketplace',`<p class="mut">Pick work that matches your ski
 function vMission(id){const m=getM(id);if(!m)return sec('Mission not found','<a class="btn" href="#missions">Back to missions</a>');
 if(m.id==='price'&&S.exp<2)return sec('This mission is still locked',`<div class="empty">${ico('lock',28)}<br>Finish the experiment in the GLOW hunt to unlock it.<br><br><a class="btn hot" href="#hunt-glow">Go to the experiment lab</a></div>`);
 const c=catOf(m.cat),h=getH(m.hunt),sub=S.subs.find(s=>s.who==='@me'&&String(s.m)===String(m.id)),started=S.started.includes(String(m.id));
-return `<section class="band" style="background:color-mix(in srgb,${c.col} 16%,var(--bg))"><div class="wrap"><a class="small" href="#hunt-${h.id}">${esc(h.brand)}: ${esc(h.title)}</a><div class="row" style="margin:12px 0">${stTag(mStatus(m))}<span class="chip" style="--c:${c.col}">${ico(c.id,16)} ${c.name}</span><span class="chip">${dots(m.d)} ${DIFF[m.d-1]}</span>${m.special?`<span class="chip" style="background:var(--sun);color:var(--dk)">New opportunity</span>`:''}</div>
+return `<section class="band" style="background:${mixc(c.col,16,'bg')}"><div class="wrap"><a class="small" href="#hunt-${h.id}">${esc(h.brand)}: ${esc(h.title)}</a><div class="row" style="margin:12px 0">${stTag(mStatus(m))}<span class="chip" style="--c:${c.col}">${ico(c.id,16)} ${c.name}</span><span class="chip">${dots(m.d)} ${DIFF[m.d-1]}</span>${m.special?`<span class="chip" style="background:var(--sun);color:var(--dk)">New opportunity</span>`:''}</div>
 <h1>${esc(m.t)}</h1><p style="font-size:18px;max-width:40em">${esc(m.desc)}</p>
 <div class="kpis" style="max-width:760px"><div class="kpi"><div class="l">Skill XP</div><div class="v num">${m.xp}</div></div><div class="kpi"><div class="l">Impact Points</div><div class="v num" style="font-size:${m.cat==='acq'?'20px':'28px'}">${ipLabel(m)}</div></div><div class="kpi"><div class="l">Time</div><div class="v" style="font-size:22px">${m.time}</div></div><div class="kpi"><div class="l">Deadline</div><div class="v" style="font-size:22px">${fd(m.due)}</div></div></div></div></section>
 <section class="band"><div class="wrap g2"><div><h2>Instructions</h2><ol style="padding-left:22px;display:grid;gap:8px;font-size:17px">${m.ins.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
@@ -749,7 +778,7 @@ return sec('Rewards and badges',`<div class="g2" style="grid-template-columns:au
 ${certBlock()}`)}
 
 function vPortfolio(){const ws=myWorks(),L=lvlOf(S.xp),skills=[...new Set(ws.map(w=>catOf(w.cat).name))];
-return `<section class="band" style="background:var(--dk);color:#f5f2ee"><div class="wrap row" style="gap:22px"><span class="av" style="width:96px;height:96px;font-size:40px;border:0;background:#ff5a5f">${esc(S.name.slice(0,1).toUpperCase())}</span><div style="flex:1"><h1 style="margin:0 0 6px">${esc(S.name)}</h1><p style="margin:0 0 10px;color:#cfc8d2">Marketing creator · Level ${L.l} · ${getT(S.team)?esc(getT(S.team).name):'Solo hunter'}</p><div class="row" style="gap:6px">${skills.map(s=>`<span class="chip" style="background:#ffffff1a;color:#fff">${esc(s)}</span>`).join('')}</div></div><button class="btn" style="background:#fff;color:var(--dk);border-color:#fff" onclick="A.profile()">Copy profile summary</button></div></section>
+return `<section class="band" style="background:var(--dk);color:#f5f2ee"><div class="wrap row" style="gap:22px"><span class="av" style="width:96px;height:96px;font-size:40px;border:0;background:#ff5a5f">${S.name==='You'?ico('user',44):esc(S.name.slice(0,1).toUpperCase())}</span><div style="flex:1"><h1 style="margin:0 0 6px">${S.name==='You'?'Your portfolio':esc(S.name)}</h1><p style="margin:0 0 10px;color:#cfc8d2">Marketing creator · Level ${L.l} · ${getT(S.team)?esc(getT(S.team).name):'Solo hunter'}</p><div class="row" style="gap:6px">${skills.map(s=>`<span class="chip" style="background:#ffffff1a;color:#fff">${esc(s)}</span>`).join('')}</div></div><button class="btn" style="background:#fff;color:var(--dk);border-color:#fff" onclick="A.profile()">Copy profile summary</button></div></section>
 <section class="band"><div class="wrap"><div class="kpis"><div class="kpi"><div class="l">Approved works</div><div class="v num">${ws.length}</div></div><div class="kpi"><div class="l">Skill XP</div><div class="v num">${nf(S.xp)}</div></div><div class="kpi"><div class="l">Verified customers</div><div class="v num">${S.cust}</div></div><div class="kpi"><div class="l">Badges</div><div class="v num">${S.badges.length}</div></div></div>
 <h2 style="margin-top:36px">Approved work</h2><div class="grid">${ws.map(w=>{const c=catOf(w.cat);return `<article class="card" style="padding:0;overflow:hidden"><div style="height:120px;background:${c.col};display:grid;place-items:center;color:#fff">${ico(c.id,56,1.6)}</div><div style="padding:16px"><span class="chip">${c.name}</span><h3 style="margin:10px 0 4px">${esc(w.t)}</h3><p class="small mut">${esc(w.brand)} · ${fd(w.d)} · ${w.xp} XP${w.likes?` · ${ico('heart',14)} liked`:''}</p>${w.fb?`<p class="quote small" style="--c:${c.col};margin:0">“${esc(w.fb)}” <span class="mut">— ${esc(w.brand)}</span></p>`:''}${w.badge?`<p class="small" style="margin:8px 0 0"><b>Special badge:</b> ${esc(w.badge)}</p>`:''}</div></article>`}).join('')}</div>
 <h2 style="margin-top:36px">Badges</h2><div class="g4">${BADGES.filter(b=>S.badges.includes(b[0])).map(b=>badge(b)).join('')}</div>
@@ -861,7 +890,7 @@ const PONLY=['explore','startups','missions','team','teams','leaderboard','rewar
 function hdr(cur){const nav=S.role==='p'?PN:S.role==='b'?BN:[];const base=cur.split('-')[0]==='b'?cur:cur;
 $('#nav').innerHTML=nav.map(([k,l])=>`<a href="#${k}" class="${cur===k?'on':''}">${l}</a>`).join('')+(S.role?`<div class="navrole"><button class="btn sm ghost" onclick="A.logout()">Switch role</button></div>`:'');
 const lvl=1+Math.floor(S.xp/500);
-$('#hr').innerHTML=S.role==='p'?`<a class="me" href="#portfolio" title="Your profile">${av(S.name,'#fe470a')}<span class="num">Lv ${lvl}</span></a><button class="btn sm ghost sw" onclick="A.logout()">Switch role</button>`:S.role==='b'?`<a class="me" href="#b-dash">${logo(HUNTS[0],32)}<span>GLOW</span></a><button class="btn sm ghost sw" onclick="A.logout()">Switch role</button>`:'';
+$('#hr').innerHTML=S.role==='p'?`<a class="me" href="#portfolio" title="Your profile"><span class="av" style="background:#fe470a;color:#fff">${ico('user',18)}</span><span class="num">Lv ${lvl}</span></a><button class="btn sm ghost sw" onclick="A.logout()">Switch role</button>`:S.role==='b'?`<a class="me" href="#b-dash">${logo(HUNTS[0],32)}<span>GLOW</span></a><button class="btn sm ghost sw" onclick="A.logout()">Switch role</button>`:'';
 $('#menuBtn').style.visibility=S.role?'visible':'hidden';
 const tabs=S.role==='p'?PT:S.role==='b'?BT:[];$('#tabs').innerHTML=tabs.map(([k,l,i])=>`<a href="#${k}" class="${cur===k?'on':''}">${ico(i,22)}${l}</a>`).join('');document.body.classList.toggle('app',!!S.role)}
 const lockPage=(who,r)=>sec(`This is the ${who} area`,`<div class="empty">${ico('lock',28)}<br>You are using HYPE HUNT as a ${r==='p'?'startup':'participant'}. ${who==='startup'?'Statistics, customer acquisition and insights are only available to startups.':'Missions, teams and rewards are for participants.'}<br><br><button class="btn hot" onclick="A.pick('${r}')">Switch to ${who}</button></div>`);
@@ -869,7 +898,8 @@ const lockPage=(who,r)=>sec(`This is the ${who} area`,`<div class="empty">${ico(
 let LAST='';
 function route(){let h=decodeURIComponent(location.hash.slice(1))||'home';
 let html;OBS.forEach(o=>o.disconnect());OBS=[];AFTER.length=0;
-if(h==='home'&&S.role){h=S.role==='p'?'dash':'b-dash';history.replaceState(null,'','#'+h)}
+if(h==='home'&&S.role){h=S.role==='p'?'dash':'b-dash';try{history.replaceState(null,'','#'+h)}catch(e){}}
+try{
 const isB=h.startsWith('b-'),isP=PONLY.includes(h)||h.startsWith('mission-')||h.startsWith('submit-');
 if(!S.role&&h!=='about'&&h!=='info'&&!h.startsWith('hunt-'))html=vWelcome(),h='home';
 else if(isB&&S.role!=='b')html=lockPage('startup','b');
@@ -878,6 +908,7 @@ else if(h.startsWith('hunt-'))html=vHunt(h.slice(5));
 else if(h.startsWith('mission-'))html=vMission(h.slice(8));
 else if(h.startsWith('submit-'))html=vSubmit(h.slice(7));
 else html=(R[h]||vWelcome)();
+}catch(e){console.error(e);html=sec('Something went wrong on this page',`<div class="empty">Your saved demo data may be from an older version.<br><br><a class="btn hot" href="#home">Go home</a> <button class="btn ghost" onclick="A.reset()">Reset demo data</button></div>`)}
 $('#app').innerHTML=html;hdr(h);$('#top').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');
 AFTER.forEach(f=>{try{f()}catch(e){console.error(e)}});
 if(h!==LAST)window.scrollTo(0,0);LAST=h;
@@ -896,8 +927,8 @@ const A=window.A={
   else if(k==='mo'){CAL.mo+=v;CAL.sel=CAL.mo===0?0:offOf(new Date(TODAY.getFullYear(),TODAY.getMonth()+CAL.mo,1));CAL.wk=Math.floor((CAL.sel+DOW)/7)}
   else if(k==='mv'){CAL.mv=!!v;const d=addD(CAL.sel);CAL.mo=(d.getFullYear()-TODAY.getFullYear())*12+d.getMonth()-TODAY.getMonth()}
   else if(k==='today'){CAL.sel=0;CAL.wk=0;CAL.mo=0}rr()},
- openM(e,id){if(e.target.closest('a,button,summary,details,input,select'))return;location.hash='#mission-'+id},
- pick(r){S.role=r;save();location.hash=r==='p'?'#dash':'#b-dash';toast(r==='p'?`Welcome, ${S.name}! Let’s hunt.`:'Welcome back, GLOW Cosmetics.')},
+ openM(e,id){const t=e.target&&e.target.nodeType===1?e.target:e.target&&e.target.parentElement;if(t&&t.closest('a,button,summary,details,input,select'))return;location.hash='#mission-'+id},
+ pick(r){S.role=r;save();location.hash=r==='p'?'#dash':'#b-dash';toast(r==='p'?'Welcome! Let’s hunt.':'Welcome!')},
  logout(){S.role=null;save();if(location.hash==='#home'||!location.hash)route();else location.hash='#home';toast('Choose how you want to use HYPE HUNT.')},
  exf(t){EXF=t;rr()},
  exq(v){EXQ=v;const pos=$('#exq').selectionStart;rr();const i=$('#exq');i.focus();i.setSelectionRange(pos,pos)},
